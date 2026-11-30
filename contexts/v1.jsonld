@@ -3,6 +3,11 @@
     "@version": 1.1,
     "@protected": true,
     "rwo": "https://w3id.org/recordweb/ontology#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+
+    "created": { "@id": "dcterms:created", "@type": "xsd:dateTime" },
+    "updated": { "@id": "dcterms:modified", "@type": "xsd:dateTime" },
 
     "recordEndpoint": {
       "@id": "rwo:recordEndpoint",
