@@ -78,9 +78,9 @@ The RWP context defines the following terms, which are not defined by the other 
 
 The vocabulary is defined by [[RWO]]. A JSON-LD processor drops terms that no context defines when it expands a document. Without the RWP context, the RWP properties and service types are therefore not part of the expanded graph and cannot be queried as linked data.
 
-The RWP context URI is versioned. The content of a published version MUST NOT change. An incompatible change requires a new URI.
+The RWP context URI is versioned. The content of a context has no impact on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. The `@context` array itself is part of the `versionHash` input and, through the proof configuration of eddsa-jcs-2022, of the signed data. An incompatible change requires a new URI.
 
-The context has no influence on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. A verifier MUST NOT retrieve a context to calculate a `versionHash` or to verify a `proof`. The array itself is part of the `versionHash` input (see [versionHash](#section-didoc-versionhash)). An implementation that processes the DID document as JSON-LD SHOULD use locally stored copies of the contexts.
+The context has no impact on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. A verifier MUST NOT retrieve a context to calculate a `versionHash` or to verify a `proof`. The array itself is part of the `versionHash` input (see [versionHash](#section-didoc-versionhash)). An implementation that processes the DID document as JSON-LD SHOULD use locally stored copies of the contexts.
 
 
 ## History ## {#section-didoc-history}

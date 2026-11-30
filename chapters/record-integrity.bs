@@ -208,7 +208,7 @@ A [=Proof=] MUST be a Data Integrity proof as defined by [[VC-DATA-INTEGRITY]] a
 
 **Multiple proofs.** A [=Version=] MAY carry several [=Proofs=], for example from an institution and from a notary. Each [=Proof=] is calculated independently over the unsecured document, never over another [=Proof=]. Each [=Proof=] MUST be verifiable on its own.
 
-**DID document versions.** The same procedure applies to the [=Proofs=] of DID document versions. A DID document version MUST carry at least one [=Proof=]. The unsecured document is the DID document version excluding `proof`.
+**DID document versions.** The same procedure applies to the [=Proofs=] of DID document versions. A DID document version MUST carry at least one [=Proof=]. The unsecured document is the DID document version excluding `proof`. For a DID document version, the proof configuration contains the @context of the DID document, as defined by eddsa-jcs-2022.
 
 **Verification.** A [=Verifier=] MUST recalculate the `versionHash` according to [Version Hash Calculation](#section-integrity-versionHash). It MUST then verify at least one [=Proof=] against the resolved verification method. A [=Verifier=] decides according to its own trust policy which verification methods it accepts. A successful [=Proof=] verification establishes that the holder of the verification method key signed this [=Version=]. It does not establish the authority of that holder. Evaluation of the key state at a given past time is outside the scope of this section.
 
