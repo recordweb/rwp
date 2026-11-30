@@ -9,14 +9,14 @@ Metadata is organised into three groups: `core`, `governance`, and `extensions`.
 {
   "metadata": {
     "core": {
-      "recordType": "did:rwp:2fe14680-575a-4da4-aa65-6e72e0866e9b:5264d2c3-d3b1-411c-829f-90e61165251a",
+      "recordType": "did:rec:2fe14680-575a-4da4-aa65-6e72e0866e9b:5264d2c3-d3b1-411c-829f-90e61165251a",
       "schemaVersion": "sha256:a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae",
       "transit": "internal"
     },
     "governance": {
-      "owner": "did:rwp:bern.ch:unit-baubewilligung",
+      "owner": "did:rec:bern.ch:unit-baubewilligung",
       "classification": "internal",
-      "retentionPolicy": "did:rwp:bern.ch:retention-bauakten-30y",
+      "retentionPolicy": "did:rec:bern.ch:retention-bauakten-30y",
       "tags": ["building-permit", "parcel-451", "2026"]
     },
     "extensions": []
@@ -27,7 +27,7 @@ Metadata is organised into three groups: `core`, `governance`, and `extensions`.
 
 ## metadata.core ## {#section-metadata-core}
 
-Every [=Record=] MUST contain the following <dfn>core metadata</dfn> fields:
+Every [=Record=] MUST contain the <dfn>core metadata</dfn> fields marked MUST in the following table. The other fields are optional:
 
 <table class="data">
   <thead>
@@ -40,6 +40,7 @@ Every [=Record=] MUST contain the following <dfn>core metadata</dfn> fields:
     <tr><td><code>provenanceRef</code></td><td>MUST if `transit` is `incoming`, MUST NOT otherwise</td><td>Object</td><td>Statement about the origin of the information outside the namespace. See [Transit](#subsection-metadata-transit)</td></tr>
     <tr><td><code>context</code></td><td>MAY</td><td>String</td><td>Metadata for records should contain a business context (According [[ISO15489]] 5.2.3)</td></tr>
     <tr><td><code>abstract</code></td><td>MAY</td><td>String</td><td>Metadata for records should contain a description of the content of the record (According [[ISO15489]] 5.2.3)</td></tr>
+    <tr><td><code>referrers</code></td><td>MAY</td><td>Array&lt;Object&gt;</td><td>Known Records that refer to this Record or to one of its Versions. Informational pointers only. See [Referrers](#subsection-metadata-referrers)</td></tr>
   </tbody>
 </table>
 
@@ -83,6 +84,36 @@ A Record with `transit` `incoming` MUST contain a `provenanceRef`. A Record with
 
   </tbody>
 </table>
+
+
+### Referrers ### {#subsection-metadata-referrers}
+
+Information about a finalised [=Record=] can come into existence only after its finalisation. A typical case is an [=AssertionRecord=] that refers to a specific [=Version=] of a [=CaseRecord=]. The AssertionRecord must contain the `versionHash` of the finalised Version, so the CaseRecord cannot contain a reference to it. A new Version for every new referrer would misrepresent the history of the Record, because the content of the Version does not change.
+
+The field `referrers` is therefore part of `metadata.core`. It is not part of any Version.
+
+Each entry of `referrers` is an object with the following fields:
+
+<table class="data">
+  <thead>
+    <tr><th>Field</th><th>Required</th><th>Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>uri</code></td><td>MUST</td><td>DID</td><td>DID of the referring [=Record=]. SHOULD contain a `versionHash` (a [=Hard Link=]), so that it identifies exactly one Version.</td></tr>
+    <tr><td><code>addedAt</code></td><td>MUST</td><td>String</td><td>ISO 8601 timestamp at which the custodian added the entry.</td></tr>
+    <tr><td><code>addedBy</code></td><td>SHOULD</td><td>DID</td><td>[=AgentRecord=] of the party that added the entry.</td></tr>
+  </tbody>
+</table>
+
+The following rules apply:
+
+- `referrers` is not covered by the `versionHash` ([Version Hash Calculation](#section-integrity-versionHash)) and not covered by any Version [=Proof=]. It is covered by the `recordHash` ([Record Hash Calculation](#section-integrity-recordHash)).
+- Entries MAY be added or removed after finalisation, without creating a new Version.
+- The list is a set of pointers, not evidence. A [=consumer=] MUST NOT interpret an entry as evidence that the referring Record exists, is finalised, is valid or is authorised. It MUST validate the referring Record independently, according to [Validation](#section-integrity-validation) and its own trust policy.
+- The absence of an entry MUST NOT be interpreted as the absence of referrers. Completeness is not guaranteed.
+- A [=custodian=] that transfers a Record to another custodian SHOULD include `referrers` in the transferred Record representation.
+- The service `RWPRecordReferrers` ([Service Entries](#section-didoc-service)) remains the discovery mechanism for current referrers within the namespace. `referrers` is a portable snapshot that travels with the Record. It does not replace the service.
+- [Access Control](#chapter-access-control) applies. A custodian MAY omit or restrict entries that the requester is not permitted to see.
 
 
 ## metadata.governance ## {#section-metadata-governance}

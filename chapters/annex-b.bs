@@ -9,9 +9,10 @@ An existing application does not have to change its data model to take part in R
 1. Assign a stable DID to each object that is to be exposed.
 2. Build a Version with at least one Representation from the current data.
 3. Calculate `contentHash`, `versionHash` and `recordHash` as defined in [[#chapter-integrity]].
-4. Serve the DID document and the Record over HTTP as defined in [[#chapter-didoc]].
+4. Serve the DID document and the Record over HTTP as defined in [[#chapter-didoc]], with the @context array defined in [[#section-didoc-context]].
 
 The following sections show the calculation steps. The code is illustrative, not normative and not production ready. For a usable example, see: [https://github.com/recordweb/recordweb-org/tree/main/tools](https://github.com/recordweb/recordweb-org/tree/main/tools)
+
 
 
 ## Calculating hashes ## {#annex-b-hashes}
@@ -25,6 +26,7 @@ Rules that implementations commonly get wrong:
 * `proof` is not part of the `versionHash`. It is part of the `recordHash`, because it is part of `payload`. The `recordHash` therefore has to be recalculated after signing.
 * The order is fixed: `contentHash`, then `versionHash`, then (after signing) `recordHash`.
 * Timestamps are used exactly as stored. Do not reformat them.
+* The `@context` of a DID document is part of the `versionHash` input. It is serialised as the array of strings as given. Contexts are not retrieved or expanded for hashing or for verifying a `proof`.
 
 ```js
 import { createHash } from 'node:crypto';
@@ -58,6 +60,7 @@ version.versionHash = sha(pick(version,
 ```
 
 
+
 ## Test vectors for hashes ## {#annex-b-vectors-hash}
 
 The following values allow an implementer to check the calculation.
@@ -75,23 +78,25 @@ Note: The versionHash input uses the prefixed form `sha256:` plus the full 64-ch
 Same input without `role`: canonical input `{"content":"# Hello RecordWeb\n","format":"text/markdown","primary":true}`, contentHash `b6c2109c5f51404a685f7fd3d60b2e66ae217f3e9cb2945f19ad16758f28ef22`.
 
 
+
 ## Complete example: SchemaRecord and instance ## {#annex-b-example}
 
-This example consists of two finalized Records in the namespace `d2d14675-50c9-463d-b564-1ea50644c836`. Both are signed with `eddsa-jcs-2022` by the owner Agent `…:efd09e7b-5f65-4637-b06c-404a9da97f0b` (key `#key-1`). The public key is `z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP`.
+This example consists of two finalized Records in the namespace `d2d14675-50c9-463d-b564-1ea50644c836`. Both are signed with `eddsa-jcs-2022` by the owner Agent `…:agent-recordweb-trust-association` (key `#key-1`). The public key is `z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP`.
 
 <table>
 <tr><th><th>SampleRecord SchemaRecord<th>SampleRecord instance
 <tr><td>DID<td><code>…:bf9087ea-10c4-4ea3-94b7-1828f37007f8</code><td><code>…:a95437ee-25e4-469a-a2e1-c2b250b21e15</code>
-<tr><td>Type (<code>recordType</code>)<td><code>…:1710c421-bb2b-462e-ad6b-fc47c934c276</code> (Root SchemaRecord)<td><code>…:bf9087ea-10c4-4ea3-94b7-1828f37007f8</code> (the SchemaRecord on the left)
-<tr><td><code>schemaVersion</code><td><code>sha256:415f04c714d58c915ff0646c842f79b501d654fe6b586243977bc5550e8d7a77</code><td><code>sha256:b9b5c6ca89de15838077dc5021775938f924fa88f04626bc7496a91d0eaf35fa</code>
-<tr><td>Timestamp<td><code>2026-10-28T09:00:00Z</code><td><code>2026-10-28T10:29:00Z</code>
-<tr><td>contentHash<td><code>sha256:ce7fe35585911185edb268a09968157d5ae562b5afb7ac94576653bd4cb78fc3</code><td><code>sha256:30b186a5c492b14e2432419905b5343882eb9fc94940fd9e04cfcf7fd4fd058c</code>
-<tr><td>versionHash<td><code>sha256:b9b5c6ca89de15838077dc5021775938f924fa88f04626bc7496a91d0eaf35fa</code><td><code>sha256:a86a4b1e25a3b436522a5047e8bf6c485ca502dfeff65fe7a5783228d16fb3e2</code>
-<tr><td>recordHash<td><code>sha256:01ff63a9de0efc096c7884c12fcfae7bc1817565f82247126a8e30e20574d662</code><td><code>sha256:57715def0857e907168e5c74240e6e6d2e8679a66f8da7f1d2e7f09e1cf93b06</code>
-<tr><td>proofValue<td><code>z49pizqFAyb3fWep2FRLWgoXdrdfh1kTPsQXxZNR61wAhZbEnTYBkvCS9KBZtEgpmkwM8FMkCtzmyBjYR3GTmfSyY</code><td><code>zfLVYZBoebLUnYAHvno1KNdAQztgotFQV9AW1CKNEb2ueqH8xor3PXt971utE9WQyyXcZsEEA3q3VmL5sUi3MSNU</code>
+<tr><td>Type (<code>recordType</code>)<td><code>…:schema-root-schemarecord</code> (Root SchemaRecord)<td><code>…:bf9087ea-10c4-4ea3-94b7-1828f37007f8</code> (the SchemaRecord on the left)
+<tr><td><code>schemaVersion</code><td><code>sha256:fae389bc6b5b864e7943cb159b1b10dad174c86d585efd3a86f5838953d9eef7</code><td><code>sha256:cb6e6981125295c64ccc5e6440d4e8e81d9939649e930fb07eaa5ccbb2b30660</code>
+<tr><td>Timestamp<td><code>2026-11-05T00:00:00Z</code><td><code>2026-11-05T00:00:00Z</code>
+<tr><td>contentHash<td><code>sha256:2f9d3eadb5bc708f953e8c7eeb705b9ca90db800e2c6d6c8e00239e0e0b2e37c</code><td><code>sha256:30b186a5c492b14e2432419905b5343882eb9fc94940fd9e04cfcf7fd4fd058c</code>
+<tr><td>versionHash<td><code>sha256:cb6e6981125295c64ccc5e6440d4e8e81d9939649e930fb07eaa5ccbb2b30660</code><td><code>sha256:b35ddc0d728e0d6147e42a5ba224ac4952e0c84b3ecb76b0a00541afbb18395e</code>
+<tr><td>recordHash<td><code>sha256:506d6ed55f121ea36bff2af4bedc54a4c3bee871a7ec29134ffa985658584704</code><td><code>sha256:24c1d5fcd3c00ccc30fa9a12529722d0b5da3f5b6604a00682104c28f815115b</code>
+<tr><td>proofValue<td><code>z56WWQcwaHbZnjacaNgy7fLkuPiEUKKBwMZd3xjivg4qDtbrJnRmqtoq6bG2gTFQ6xyZu4mmFvTiLSScqgxvoAtn5</code><td><code>z2bwCBiKytCaBSE91xjytBqf7WXLaB8Tfvt4arHRYcXe7h4UzdSUGZfLTmbmD5rNN4MGedS7fmUS9z7LzhFHpMWFq</code>
 </table>
 
 The instance carries this content: `{"title": "Hello RecordWeb", "description": "First instance of the SampleRecord type."}`. It conforms to the `jsonSchema` of the SchemaRecord (`title` required, `description` optional, no other properties).
+
 
 
 ## Retrieving the example Records ### {#annex-b-retrieval}
@@ -100,17 +105,18 @@ Both Records and their DID documents are published by a productive resolver. The
 
 <table>
 <tr><th>Record<th>DID<th>DID document<th>Record
-<tr><td>SampleRecord SchemaRecord<td><code>did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8</code><td><a href="https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8">resolver/did/…</a><td><a href="https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/bf9087ea-10c4-4ea3-94b7-1828f37007f8">resolver/records/…</a>
-<tr><td>SampleRecord instance<td><code>did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15</code><td><a href="https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15">resolver/did/…</a><td><a href="https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/a95437ee-25e4-469a-a2e1-c2b250b21e15">resolver/records/…</a>
+<tr><td>SampleRecord SchemaRecord<td><code>did:rec:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8</code><td><a href="https://recordweb.org/resolver/did/did:rec:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8">resolver/did/…</a><td><a href="https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/bf9087ea-10c4-4ea3-94b7-1828f37007f8">resolver/records/…</a>
+<tr><td>SampleRecord instance<td><code>did:rec:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15</code><td><a href="https://recordweb.org/resolver/did/did:rec:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15">resolver/did/…</a><td><a href="https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/a95437ee-25e4-469a-a2e1-c2b250b21e15">resolver/records/…</a>
 </table>
 
 A DID document is resolved by appending the DID to `https://recordweb.org/resolver/did/`. Its `recordEndpoint` member points to the Record, which is retrieved from `https://recordweb.org/resolver/records/<namespace>/<record-id>`. For example:
 ``` bash
-curl -s https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15
+curl -s https://recordweb.org/resolver/did/did:rec:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15
 curl -s https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/a95437ee-25e4-469a-a2e1-c2b250b21e15
 ```
 
-The `currentVersion` member of the DID document equals the `versionHash` of the last Version in the Record. The `recordHash` in the Record is the value given in the table. These resolver URLs are stable for the lifetime of the example; the Records are finalized and are not modified.
+The `currentVersionHash` member of the DID document equals the `versionHash` of the last Version in the Record. The `recordHash` in the Record is the value given in the table. These resolver URLs are stable for the lifetime of the example; the Records are finalized and are not modified.
+
 
 
 ## Signing ## {#annex-b-signing}
@@ -124,4 +130,16 @@ The `proof` follows `eddsa-jcs-2022`:
 5. Recalculate `recordHash`.
 
 The signature is deterministic: signing the same input again yields the same `proofValue`.
+
+
+
+## Signing a DID document ## {#annex-b-signing-didoc}
+
+The `proof` of a DID document version follows `eddsa-jcs-2022`, with the verification relationship `capabilityInvocation`:
+
+1. Build the proof configuration: `type`, `cryptosuite`, `created` (= `updated` of the DID document version), `verificationMethod`, `proofPurpose` (= `capabilityInvocation`) and the `@context` of the DID document.
+2. Take the DID document version without `proof`.
+3. Calculate SHA-256 over the canonical JSON of each, and concatenate: configuration hash first, then document hash (64 bytes).
+4. Sign these bytes with Ed25519 and encode the signature as multibase base58btc (prefix `z`) in `proofValue`. The `proof` object in the DID document does not contain the `@context`.
+5. Calculate the `versionHash` of the DID document version over the fields listed in [[#section-didoc-versionhash]], including `proof`.
 

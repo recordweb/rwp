@@ -35,6 +35,10 @@ This document does not apply to:
       <td>RWP uses DIDs as the identity mechanism; conformance with W3C DID Core 1.0 is REQUIRED</td>
     </tr>
     <tr>
+      <td>[[JSON-LD11]]</td>
+      <td>RWP DID documents are JSON-LD documents. RWP defines a JSON-LD context for its terms ([[#section-didoc-context]]). Processing a DID document as JSON-LD is OPTIONAL. The verification of hashes and proofs does not depend on it.</td>
+    </tr>
+    <tr>
       <td>[[PROVO]]</td>
       <td>RWP lineage MAY be serialised as PROV-O. PROV-O serialisation is not required for RWP conformance.</td>
     </tr>
@@ -66,12 +70,12 @@ RWP defines the following implementation roles:
 1. A <dfn>producer</dfn> creates a new Record or a new version, including its finalisation where applicable. A producer MUST fulfil all requirements applicable to the profile, Record type, and operation it performs when creating, modifying, or finalising a Record representation.
 2. A <dfn>custodian</dfn> retains, manages, and makes Records or versions retrievable. For each Record representation within its claimed scope, a custodian MUST preserve the information required to verify its applicable RWP integrity and versioning requirements. A custodian is not required to create a new Record or version solely by claiming the custodian role.
 3. A <dfn>consumer</dfn> retrieves and validates Records created or managed by another implementation. A consumer MAY validate Records according to chapter [Validation](#section-integrity-validation). A consumer MUST NOT represent an object as successfully validated unless the validation response is 200.
-4. A <dfn>resolver</dfn> resolves <code>did:rwp</code> identifiers and returns the associated DID documents according to the applicable RWP DID-document requirements. A resolver is not required to publish `service` entries (see [Service Entries](#section-didoc-service)).
+4. A <dfn>resolver</dfn> resolves <code>did:rec</code> identifiers and returns the associated DID documents according to the applicable RWP DID-document requirements. A resolver is not required to publish `service` entries (see [Service Entries](#section-didoc-service)).
 5. A <dfn>source-adapter</dfn> obtains, normalises, and exposes source-provenance information from a non-RWP source system. A source-adapter MAY provide source content to a producer through a mutually agreed mechanism. A source-adapter MUST NOT represent a source-integrity statement as an RWP Record-integrity statement unless it has also created and validated the corresponding RWP Record representation.
 6. An <dfn>attester</dfn> creates and finalises a ConformanceRecord concerning an implementation assessment.
 7. A <dfn>verifier</dfn> verifies a [=Record=], a [=Version=] a [=Content=] or a [=DID Document=]
 
-A role describes a responsibility. It does not imply that an implementation fulfils requirements outside its claimed profiles, roles, or exercised capabilities.
+A role describes a responsibility. It does not imply that an implementation fulfils requirements outside its claimed profiles, roles, or exercised capabilities. A role does not imply that an implementation delivers [=Records=]; an implementation claiming the `resolver` role MAY operate only reserved DIDs ([Reserved State](#section-didoc-reserved)).
 
 An implementation MAY perform more than one RWP role.
 

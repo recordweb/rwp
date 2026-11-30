@@ -6,6 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.1.0] – 2026-12-05
+
+Breaking Change: DID method renamed from `did:rwp` to `did:rec`. All hashes and proofs in the examples and Annexes A and B were recalculated.
+
+Implemented CfC 13 outcomes. See
+- [RWP#54](https://github.com/recordweb/rwp/issues/54)
+- [RWP#55](https://github.com/recordweb/rwp/issues/55)
+- [RWP#56](https://github.com/recordweb/rwp/issues/56)
+- [RWP#57](https://github.com/recordweb/rwp/issues/57)
+- [RWP#59](https://github.com/recordweb/rwp/issues/59)
+- [RWP#60](https://github.com/recordweb/rwp/issues/60)
+
+Discussion issue [RWP#56](https://github.com/recordweb/rwp/issues/56) led to #57.
+
 ## [0.0.17] – 2026-11-18
 
 Implemented CfC 12 outcomes. See

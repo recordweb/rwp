@@ -16,9 +16,9 @@ Every RWP namespace (the `<namespace>` component of a DID, e.g. `57b69e22-c8ae-4
 
 ### Purpose ### {#subsection-gnr-purpose}
 
-The Global Namespace Registry (GNR) is a distributed namespace directory for globally resolvable `did:rwp` identifiers. It maps a Global Namespace Identifier to the DID Resolver endpoint responsible for that namespace.
+The Global Namespace Registry (GNR) is a distributed namespace directory for globally resolvable `did:rec` identifiers. It maps a Global Namespace Identifier to the DID Resolver endpoint responsible for that namespace.
 
-The GNR is not a DID Resolver. It does not resolve individual `did:rwp` identifiers, and it does not participate in Record access.
+The GNR is not a DID Resolver. It does not resolve individual `did:rec` identifiers, and it does not participate in Record access.
 
 
 ### Scope ### {#subsection-gnr-scope}
@@ -38,7 +38,7 @@ implementation technology.
 
 ### Namespace Classification ### {#subsection-gnr-classification}
 
-A conforming GNR implementation MUST classify the namespace component of a `did:rwp` identifier, per [Record Identity](#chapter-identity), before attempting resolution.
+A conforming GNR implementation MUST classify the namespace component of a `did:rec` identifier, per [Record Identity](#chapter-identity), before attempting resolution.
 
 For a globally resolvable RWP DID, the GNR Resolver MUST obtain the DID Resolver endpoint through a configured GNR peer before attempting DID resolution.
 
@@ -114,7 +114,7 @@ A conforming GNR deployment MUST implement its applicable governance decisions t
 
 ## Cross-Namespace Links ## {#section-federation-cross-namespace}
 
-A [=Record=] in `namespace` `57b69e22-c8ae-4d5e-8675-ff454ea20fcc` MAY contain [=hard links=] to [=Records=] in other namespaces (e.g. `did:rwp:f32bcec3-b453-4cbb-b416-132117325dc3:d460adee-e574-4064-86c2-fd58e3f678ed`).
+A [=Record=] in `namespace` `57b69e22-c8ae-4d5e-8675-ff454ea20fcc` MAY contain [=hard links=] to [=Records=] in other namespaces (e.g. `did:rec:f32bcec3-b453-4cbb-b416-132117325dc3:d460adee-e574-4064-86c2-fd58e3f678ed`).
 
 When resolving cross-namespace links, a system MUST:
 

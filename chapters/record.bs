@@ -12,10 +12,10 @@ Every <dfn>Record</dfn> has the meaning defined in [[ISO15489]] and MUST consist
 
 <pre class='example json' title='Record components'>
 {
-  "did": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
+  "did": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
   "metadata": {},
   "payload": [],
-  "recordHash": "sha256:57715def0857e907168e5c74240e6e6d2e8679a66f8da7f1d2e7f09e1cf93b06"
+  "recordHash": "sha256:24c1d5fcd3c00ccc30fa9a12529722d0b5da3f5b6604a00682104c28f815115b"
 }
 </pre>
 

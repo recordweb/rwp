@@ -14,17 +14,22 @@ This identity:
 - MUST be machine-resolvable (a resolver MUST be able to retrieve the DID document from the identity)
 
 
+
 ## DID Format ## {#section-did-format}
 
 The identity of a [=Record=] MUST be expressed as a Decentralized Identifier (DID) in accordance with [[DID-CORE]].
 
+RWP defines the DID method `rec`. The method name names the object that is identified, the [=Record=]. The protocol name (RWP) and the method name (`rec`) are intentionally distinct.
+
 **Normative format:**
-`did:rwp:<namespace>:<recordId>[:<versionHash>][:<contentHash>]`
+`did:rec:<namespace>:<recordId>[:<versionHash>[:<contentHash>]]`
 
 The `<namespace>` component identifies the resolution scope of the DID.
 The `<recordId>` component identifies a Record within that scope.
-The `<versionHash>` component MUST NOT be part of the identity a Record, identifies a specific version of the Record.
-The `<contentHash>` component MUST NOT be part of the identity a Record, identifies a specific content within the version.
+The `<versionHash>` component MUST NOT be part of the identity of a Record. It identifies a specific Version of the Record.
+The `<contentHash>` component MUST NOT be part of the identity of a Record. It identifies a specific Content within the Version identified by the `<versionHash>`. It MUST NOT be present without a `<versionHash>`.
+
+The complete syntax is defined in [DID Syntax](#section-did-abnf).
 
 
 <table class="data">
@@ -33,7 +38,7 @@ The `<contentHash>` component MUST NOT be part of the identity a Record, identif
   </thead>
   <tbody>
     <tr>
-      <td><code>did:rwp:</code></td>
+      <td><code>did:rec:</code></td>
       <td>MUST</td>
       <td>fixed, lowercase</td>
       <td>MUST be prefixed exactly as shown; no uppercase variants permitted</td>
@@ -58,9 +63,9 @@ The `<contentHash>` component MUST NOT be part of the identity a Record, identif
     </tr>
     <tr>
       <td><code>&lt;contentHash&gt;</code></td>
-      <td>MAY (optional)</td>
+      <td>MAY (optional), only after a <code>&lt;versionHash&gt;</code></td>
       <td>64 lowercase hex characters</td>
-      <td>MUST NOT carry an algorithm prefix; MUST NOT be treated as part of DID identity; resolver behaviour undefined</td>
+      <td>MUST NOT be present without a <code>&lt;versionHash&gt;</code>; MUST NOT carry an algorithm prefix; MUST NOT be treated as part of DID identity; resolver behaviour undefined</td>
     </tr>
     <tr>
       <td>Further segments</td>
@@ -73,14 +78,46 @@ The `<contentHash>` component MUST NOT be part of the identity a Record, identif
 
 <pre class='example text' title='DID Format'>
 Global:
-did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b
+did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association
 
 Global with versionHash:
-did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895
+did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:c389769378c1622ef1d0d7d25c2dee595400bfef6839b5a0cf03af1ee88a2e45
+
+Global with versionHash and contentHash:
+did:rec:d2d14675-50c9-463d-b564-1ea50644c836:schema-root-agentrecord:93692f566c244305f2c6ffccf3987a618281ad186247276b2b288c037ede9b2a:3ac90241b274500d0467a18245845b518271b629b39d071cad08c5730accf18f
 
 Local
-did:rwp:example.com:f47ac10b
+did:rec:example.com:f47ac10b
 </pre>
+
+
+
+## DID Syntax ## {#section-did-abnf}
+
+The syntax of a Record DID is defined by the following ABNF ([[RFC5234]]). The rules `ALPHA` and `DIGIT` are those of RFC 5234. `idchar` and `pct-encoded` are defined in [[DID-CORE]].
+
+```
+rec-did            = "did:rec:" method-specific-id
+method-specific-id = global-id / local-id
+global-id          = global-namespace ":" record-id [ ":" version-hash [ ":" content-hash ] ]
+local-id           = *( *idchar ":" ) 1*idchar
+
+global-namespace   = 8lhex "-" 4lhex "-" "4" 3lhex "-" variant 3lhex "-" 12lhex
+variant            = "8" / "9" / "a" / "b"
+record-id          = alnum / ( alnum 0*126record-char alnum )
+record-char        = alnum / "." / "-" / "_"
+version-hash       = 64lhex
+content-hash       = 64lhex
+
+alnum              = %x61-7A / DIGIT
+lhex               = DIGIT / %x61-66
+```
+
+A DID that matches `global-id` is a globally resolvable RWP DID ([[#section-identity-global]]). Any other DID that matches `local-id` is a locally scoped RWP DID ([[#section-identity-local]]), whose structure beyond the `<namespace>` is defined by the implementation ([[#section-identity-segments]]). The `record-id` has at most 128 characters. A `content-hash` MUST NOT occur without a `version-hash`.
+
+A DID URL that refers to a verification method or another part of a DID document follows [[DID-CORE]]. A fragment is not part of the DID.
+
+
 
 ## Globally resolvable RWP DIDs ## {#section-identity-global}
 
@@ -98,6 +135,7 @@ The canonical UUIDv4 representation MUST:
 A DID conforming to this form is eligible for resolution through the `RecordWeb Global Namespace Registry (RW GNR)`. Eligibility for global resolution does not imply that the Record, its metadata, or a DID Document is publicly accessible (see also Chapter [Access Control](#chapter-access-control)).
 
 
+
 ## Locally scoped RWP DIDs ## {#section-identity-local}
 
 A DID whose `<namespace>` component does not conform to the canonical UUIDv4 syntax is a locally scoped RWP DID.
@@ -107,19 +145,54 @@ A locally scoped RWP DID MUST NOT be submitted to, registered in, or resolved th
 Resolution of a locally scoped RWP DID requires additional local knowledge, configuration, credentials, or an applicable local resolver. A client that does not possess such information MUST treat the DID as not globally resolvable and MUST NOT infer a resolver endpoint from the DID value.
 
 
+
 ## Version Hash and Content Hash component ## {#section-identity-hash}
 
 A RWP DID MAY include optional segments.
 
 The `<versionHash>` and `<contentHash>` component, where present, MUST be encoded as a bare SHA-256 digest in lowercase hexadecimal representation, consisting of exactly 64 characters. It MUST NOT carry an algorithm prefix (such as sha256:) or any other decorator, to avoid introducing an additional colon-delimited substructure within a colon-delimited DID segment.
 
+The two components are distinguished by their position only. A `<contentHash>` MUST NOT be present without a `<versionHash>`. A globally resolvable RWP DID with one hash segment after the `<recordId>` carries a `<versionHash>`. A globally resolvable RWP DID with two hash segments carries the `<versionHash>` first and the `<contentHash>` second. An implementation MUST NOT interpret a single hash segment as a `<contentHash>`.
+
 The `<versionHash>` and the `<contentHash>`components are not part of the identity of the DID. The identity of an RWP DID is established exclusively by the `<namespace>` and `<recordId>` components. Two DIDs that differ only in the presence, absence, or value of a `<versionHash>` and `<contentHash>` component MUST be treated as identifying the same Record.
 
 Where present, `<versionHash>` and `<contentHash>` MAY be used by a resolver as an optional aid when resolving the DID to a specific Record version. 
 
-A DID that contains a versionHash is a <dfn>Hard Link</dfn>. It refers to exactly one Version of the identified Record. The Version MUST be a Version in the payload of that Record. A DID without versionHash is a <dfn>Soft Link</dfn>. It refers to the Record independent of a specific Version.
+A DID that contains a versionHash is a <dfn>Hard Link</dfn>. It refers to exactly one Version of the identified Record. The Version MUST be a Version in the payload of that Record. A DID that additionally contains a contentHash refers to exactly one Content of that Version. The Content MUST be a Representation of that Version. A DID without versionHash is a <dfn>Soft Link</dfn>. It refers to the Record independent of a specific Version.
+
+
 
 ## Additional segments ## {#section-identity-segments}
 
 For a locally scoped RWP DID, the structure of the DID beyond the `<namespace>`, `<recordId>`, `<versionHash>` and `<contentHash>` component, including the number, syntax, and semantics of any further colon-delimited segments, is entirely implementation-defined.
+
+
+
+## DID Method Operations ## {#section-did-operations}
+
+This section shows how the DID method `rec` defines the operations of [[DID-CORE]]. The requirements are defined in the referenced sections.
+
+<table class="data">
+  <thead>
+    <tr><th>Operation</th><th>Definition</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Create</td>
+      <td>A DID is created by assigning a `<namespace>` and a `<recordId>` ([DID Format](#section-did-format)). A `<recordId>` MUST be unique within its namespace and MUST NOT be reused. A DID document is created for the DID ([The DID Document](#chapter-didoc)). Where no [=Record=] version exists yet, the DID is in the state reserved ([Reserved State](#section-didoc-reserved)). A globally resolvable RWP DID is routed through the GNR ([Global Namespace Registry](#section-gnr)).</td>
+    </tr>
+    <tr>
+      <td>Read</td>
+      <td>A DID is resolved by a [=resolver=] as defined in [Resolver Requirements](#section-didoc-resolver). The resolver returns the DID document, optionally for a given `versionHash` or `versionTime`. The [=Record=] is retrieved from the `recordEndpoint` of the DID document ([Resolution Obligation](#subsection-gnr-resolution)).</td>
+    </tr>
+    <tr>
+      <td>Update</td>
+      <td>A DID is not changed. A DID document is updated by creating a new DID document version that references its predecessor ([History](#section-didoc-history)). A new version carries a `proof` where required, created with a key of the `capabilityInvocation` relationship ([History Verification](#section-didoc-verification)). Keys are added, replaced or removed by a new DID document version.</td>
+    </tr>
+    <tr>
+      <td>Deactivate</td>
+      <td>A DID is never deactivated by a field of the DID document and is never reused. After a complete deletion of the [=Record=], the resolver responds with HTTP 410 ([Resolver Requirements](#section-didoc-resolver), [Deletion](#section-deletionrecord-regimes)). The DID document history is retained for as long as the DID is resolvable. A payload deletion does not deactivate the DID.</td>
+    </tr>
+  </tbody>
+</table>
 

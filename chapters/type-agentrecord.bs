@@ -20,7 +20,7 @@ The content of a Version of an AgentRecord is a JSON object in the primary repre
   "agentType": "person",
   "name": "Sam Doe",
   "identifiers": [ "mailto:sam.doe@example.com" ],
-  "actedOnBehalfOf": [ "did:rwp:&lt;namespace&gt;:&lt;organizationAgentId&gt;" ]
+  "actedOnBehalfOf": [ "did:rec:&lt;namespace&gt;:&lt;organizationAgentId&gt;" ]
 }
 </pre>
 
@@ -41,15 +41,15 @@ rw:AgentRecord
 
 ## Responsible Parties ## {#section-agentrecord-responsible}
 
-A `did:rwp` identifier in a field that identifies a responsible party, for example `assertedBy` or `owner`, MUST identify an AgentRecord. It MAY identify an InformationRecord or an AssertionRecord where the applicable SchemaRecord explicitly permits a Record to act as the responsible party, for example a source-adapter implementation identified by its own Record.
+A `did:rec` identifier in a field that identifies a responsible party, for example `assertedBy` or `owner`, MUST identify an AgentRecord. It MAY identify an InformationRecord or an AssertionRecord where the applicable SchemaRecord explicitly permits a Record to act as the responsible party, for example a source-adapter implementation identified by its own Record.
 
-An implementation MUST NOT use a `did:rwp` identifier in such a field to identify an entity that is neither an AgentRecord, an InformationRecord nor an AssertionRecord.
+An implementation MUST NOT use a `did:rec` identifier in such a field to identify an entity that is neither an AgentRecord, an InformationRecord nor an AssertionRecord.
 
-Where no such typed identity exists or is required, the field MUST use an identifier scheme other than `did:rwp`, or the applicable SchemaRecord MUST define an untyped-reference exception explicitly.
+Where no such typed identity exists or is required, the field MUST use an identifier scheme other than `did:rec`, or the applicable SchemaRecord MUST define an untyped-reference exception explicitly.
 
 <table class="data">
 <thead><tr><th>Type<th>Example</thead>
-<tr><td>Agent<td><code>did:rwp:57b69e22-c8ae-4d5e-8675-ff454ea20fcc:adb9e1e3-4a51-42b2-870b-7bf2c560325f</code>
+<tr><td>Agent<td><code>did:rec:57b69e22-c8ae-4d5e-8675-ff454ea20fcc:adb9e1e3-4a51-42b2-870b-7bf2c560325f</code>
 <tr><td>Other<td><code>sam.doe@example.com</code>
 </table>
 
