@@ -12,6 +12,9 @@ Breaking Change: DID method renamed from `did:rwp` to `did:rec`. All hashes and 
 
 Implemented CfC 13 outcomes. See
 - [RWP#54](https://github.com/recordweb/rwp/issues/54)
+- [RWP#57](https://github.com/recordweb/rwp/issues/57)
+- [RWP#59](https://github.com/recordweb/rwp/issues/59)
+- [RWP#60](https://github.com/recordweb/rwp/issues/60)
 
 
 ## [0.0.17] – 2026-11-18

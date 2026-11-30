@@ -11,7 +11,7 @@ A <dfn>conformance</dfn> claim MUST identify:
 2. the implementation version;
 3. the RWP version;
 4. the claimed profile or profiles, if applicable;
-5. the claimed role or roles;
+5. the claimed role or roles, except for a claim of only RWP DID Identifier Conformant;
 6. the assessment method; and
 7. the applicable evidence or evidence reference.
 
@@ -19,9 +19,10 @@ A conformance claim applies only to the Records, Record types, operations, and r
 
 An implementation MAY claim multiple profiles and roles.
 
-An implementation claiming any conformance profile MUST claim at least one role, except that an implementation claiming only the `resolver` role MAY make a role-only claim as specified below.
+An implementation claiming any conformance profile MUST claim at least one role, with two exceptions. An implementation claiming only the `resolver` role MAY make a role-only claim as specified below. An implementation claiming only `RWP DID Identifier Conformant` MAY make the claim without a role.
 
 An implementation claiming the `resolver` role MAY make a role-only claim without claiming an RWP Record profile. A role-only resolver claim MUST identify the `resolver` role and MUST NOT include an RWP Record profile unless the implementation also claims the roles required for that profile.
+
 
 
 ## Conformance terminology ## {#section-conformance-terminology}
@@ -46,6 +47,7 @@ An assessment MAY use an official RecordWeb test suite, an independently develop
 The result of an implementation assessment MAY be documented in a ConformanceRecord.
 
 
+
 ### Attestation ### {#subsection-attestation}
 
 An attestation is a signed statement by an identifiable attester about an implementation assessment.
@@ -57,6 +59,7 @@ An attestation MAY be self-attested or independently assessed.
 A ConformanceRecord is the RWP SystemRecord used to express and preserve a durable, machine-readable attestation.
 
 
+
 ### Certification ### {#subsection-certification}
 
 Certification is an institutional process outside the base RWP protocol.
@@ -66,7 +69,37 @@ A certification scheme MAY use ConformanceRecords, test suites, and assessment r
 The presence of a ConformanceRecord MUST NOT by itself be interpreted as certification.
 
 
+
 ## Profiles ## {#section-conformance-profiles}
+
+The profiles `RWP DID Identifier Conformant` and `RWP DID Resolvable Conformant` are intended as entry points. Claiming either does not imply that any [=Record=] is delivered, valid or trustworthy.
+
+
+
+### RWP DID Identifier Conformant ### {#subsection-did-identifier-profile}
+
+An implementation claiming `RWP DID Identifier Conformant` MUST, for every [=Record=] or reserved DID it identifies:
+
+- assign DIDs according to [DID Format](#section-did-format), including the requirement that a `recordId` is unique within its namespace and never reused;
+- keep the DID independent of storage location and organisation, and unchanged after a system migration (see [Definition](#section-identity-definition));
+- not encode personal data, network locations or routing semantics in the DID (see [Globally resolvable RWP DIDs](#section-identity-global) and [Privacy](#section-privacy-considerations));
+- not derive properties of a [=Record=] from the `recordId` (see [Globally resolvable RWP DIDs](#section-identity-global)).
+
+This profile does not require creating Records, versions or DID documents, or operating a [=resolver=]. Locally scoped RWP DIDs ([Locally scoped RWP DIDs](#section-identity-local)) are permitted.
+
+
+
+### RWP DID Resolvable Conformant ### {#subsection-did-resolvable-profile}
+
+An implementation claiming `RWP DID Resolvable Conformant` MUST satisfy `RWP DID Identifier Conformant` and MUST claim the `resolver` role. It MUST:
+
+- provide a DID document for each DID it identifies and resolve it according to [Resolver Requirements](#section-didoc-resolver);
+- operate a `recordEndpoint` that responds as defined in [Reserved State](#section-didoc-reserved) for reserved DIDs;
+- where the namespace is a globally resolvable RWP DID, support registration and resolution via the [Global Namespace Registry](#section-gnr). For locally scoped namespaces the GNR is not applicable.
+
+This profile does not require Records, schemas, metadata, versions, proofs or integrity evidence.
+
+
 
 ### RWP Information Record Conformant ### {#subsection-information-record-profile}
 
@@ -78,6 +111,8 @@ A custodian claiming this profile MUST retain and make retrievable the Informati
 
 A consumer claiming this profile MUST retrieve and validate InformationRecords in accordance with [Record validation](#subsection-record-validation).
 
+
+
 ### RWP Case Record Conformant ### {#subsection-case-record-profile}
 
 An implementation claiming `RWP Case Record Conformant` MUST satisfy the applicable RWP requirements for CaseRecords according to its claimed roles.
@@ -88,6 +123,8 @@ A Case implementation MAY reference InformationRecords or other Records managed 
 
 A CaseRecord producer or consumer MUST apply the applicable hard-link, soft-link, target-validation, and Merkle-root requirements.
 
+
+
 ### RWP Assertion Record Conformant ### {#subsection-assertion-record-profile}
 
 An implementation claiming `RWP Assertion Record Conformant` MUST satisfy the applicable RWP requirements for AssertionRecords according to its claimed roles.
@@ -97,6 +134,7 @@ A producer claiming this profile MUST create AssertionRecords with a valid Schem
 A consumer claiming this profile MUST validate AssertionRecords in accordance with [AssertionRecord validation](#section-assertionrecord-validation) and [[#subsection-assertionrecord-core-predicates]].
 
 A custodian claiming this profile MUST retain and make retrievable the AssertionRecord versions for which it acts as custodian.
+
 
 
 ### RWP Relation Record Conformant ### {#subsection-relation-record-profile}
@@ -161,6 +199,7 @@ The `sourceIntegrity` value MUST be one of:
 A source-integrity value describes guarantees available about the source object before or at capture. It MUST NOT be interpreted as a statement about the integrity of a subsequently created RWP Record.
 
 
+
 ## Capability-bound requirements ## {#section-conformance-requirements}
 
 Support for a SystemRecord capability MUST be required only where an implementation claims or exercises that capability.
@@ -173,6 +212,8 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <th>Case Record</th>
       <th>Assertion Record</th>
       <th>Source Integration</th>
+      <th>DID Identifier</th>
+      <th>DID Resolvable</th>
     </tr>
   </thead>
   <tbody>
@@ -182,12 +223,25 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST for a producer</td>
       <td>MUST for a producer</td>
       <td>Not required</td>
+      <td>MUST</td>
+      <td>MUST</td>
+    </tr>
+    <tr>
+      <td>Provide a resolvable DID document</td>
+      <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
+      <td>MUST</td>
     </tr>
     <tr>
       <td>Bind a created Record to a SchemaRecord</td>
       <td>MUST for a producer</td>
       <td>MUST for a producer</td>
       <td>MUST for a producer</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
     <tr>
@@ -196,12 +250,16 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>A producer MUST create immutable versions. A consumer MUST retrieve and validate versions in accordance with [Record validation](#subsection-record-validation).</td>
       <td>A producer MUST create immutable versions. A consumer MUST retrieve and validate versions in accordance with [Record  validation](#subsection-record-validation).</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Retain and retrieve versions</td>
       <td>MUST for a custodian</td>
       <td>MUST for a custodian</td>
       <td>MUST for a custodian</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
     <tr>
@@ -210,11 +268,15 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST for CaseRecords it creates or custodises</td>
       <td>MUST for AssertionRecords it creates or custodises</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Create and validate Case links</td>
       <td>Not required</td>
       <td>MUST for a producer and consumer</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
       <td>Not required</td>
     </tr>
@@ -224,12 +286,16 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>Not required</td>
       <td>MUST for a producer and consumer</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Validate external references</td>
       <td>Not required</td>
       <td>MUST when finalising or validating a CaseRecord. The implementation MUST resolve each hard-link target and verify that the identified version belongs to the identified Record, subject to the applicable federation and offline-validation rules.</td>
       <td>Where an AssertionRecord resource reference contains <code>versionHash</code> and the target version is resolvable, MUST verify that the version belongs to the identified Record. An unresolved external resource MUST be handled in accordance with the applicable AssertionRecord SchemaRecord.</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
     <tr>
@@ -238,12 +304,16 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MAY</td>
       <td>MAY</td>
       <td>MUST</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Publish <code>service</code> entries in the DID document</td>
       <td>MAY for a resolver</td>
       <td>MAY for a resolver</td>
       <td>MAY for a resolver</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
     <tr>
@@ -252,6 +322,8 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MAY for a producer of the SchemaRecord</td>
       <td>MAY for a producer of the SchemaRecord</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Support SchemaRecord</td>
@@ -259,11 +331,15 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST where CaseRecords are created or validated against a schema</td>
       <td>MUST where AssertionRecords are created or validated against a schema</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Support CaseRecord</td>
       <td>Not required</td>
       <td>MUST</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
       <td>Not required</td>
     </tr>
@@ -273,12 +349,16 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST only when creating, validating, or consuming AssertionRecords</td>
       <td>MUST</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Support MergeRecord</td>
       <td>MUST only when creating a merge version</td>
       <td>MUST only when creating a merge version</td>
       <td>MUST only when creating a merge version</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
     <tr>
@@ -287,6 +367,8 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST only when executing payload deletion</td>
       <td>MUST only when executing payload deletion</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Support MigrationRecord</td>
@@ -294,9 +376,13 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST only when performing a documented migration</td>
       <td>MUST only when performing a documented migration</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Support ConformanceRecord</td>
+      <td>MUST only for an attester</td>
+      <td>MUST only for an attester</td>
       <td>MUST only for an attester</td>
       <td>MUST only for an attester</td>
       <td>MUST only for an attester</td>
@@ -308,12 +394,16 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>MUST only when issuing a Version</td>
       <td>MUST only when issuing a Version</td>
       <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
     </tr>
     <tr>
       <td>Verify an Issued Copy</td>
       <td>MUST only when verifying an Issued Copy</td>
       <td>MUST only when verifying an Issued Copy</td>
       <td>MUST only when verifying an Issued Copy</td>
+      <td>Not required</td>
+      <td>Not required</td>
       <td>Not required</td>
     </tr>
   </tbody>
@@ -322,6 +412,7 @@ Support for a SystemRecord capability MUST be required only where an implementat
 A resolver claiming the `resolver` role MUST satisfy the DID resolution requirements defined in [Resolver Requirements](#section-didoc-resolver) and, where applicable, [Global Namespace Registry](#section-gnr).
 
 An implementation MUST NOT claim support for a profile or role unless it fulfils all requirements applicable to that claim.
+
 
 
 ## ConformanceRecord ## {#section-conformance-record}
@@ -388,7 +479,7 @@ The ConformanceRecord payload MUST contain:
 - `issuedAt`; and
 - `evidence`.
 
-Every claim entry MUST contain at least one role. A claim entry containing `RWP Source Integration Conformant` MUST contain the `source-adapter` role. A claim entry containing a profile MUST identify only profiles defined by this specification or by a versioned extension specification.
+Every claim entry MUST contain at least one role, except for a claim entry that contains only `RWP DID Identifier Conformant`. A claim entry containing `RWP Source Integration Conformant` MUST contain the `source-adapter` role. A claim entry containing a profile MUST identify only profiles defined by this specification or by a versioned extension specification.
 
 The value of `assessment.method` MUST be one of:
 
@@ -412,6 +503,7 @@ A ConformanceRecord MAY include `expiresAt`.
 A newer ConformanceRecord MAY supersede an earlier ConformanceRecord. Supersession MUST NOT alter, invalidate, or remove the earlier attestation. A superseding ConformanceRecord MUST identify every superseded ConformanceRecord by DID.
 
 
+
 ## Conformance claims and evidence ## {#section-conformance-claims}
 
 An implementation MAY publish a ConformanceRecord.
@@ -421,6 +513,7 @@ An implementation claiming a profile or role SHOULD make its current Conformance
 A verifier or procuring organisation MUST evaluate a conformance claim according to its own trust policy, including the identity of the attester, the assessment method, the evidence, the implementation version, and the applicable RWP version.
 
 A verifier MUST NOT treat self-attestation, independent assessment, and certification as equivalent assurance levels.
+
 
 
 ## Conformance Attestation ## {#section-conformance-attestation}

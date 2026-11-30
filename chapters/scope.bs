@@ -75,7 +75,7 @@ RWP defines the following implementation roles:
 6. An <dfn>attester</dfn> creates and finalises a ConformanceRecord concerning an implementation assessment.
 7. A <dfn>verifier</dfn> verifies a [=Record=], a [=Version=] a [=Content=] or a [=DID Document=]
 
-A role describes a responsibility. It does not imply that an implementation fulfils requirements outside its claimed profiles, roles, or exercised capabilities.
+A role describes a responsibility. It does not imply that an implementation fulfils requirements outside its claimed profiles, roles, or exercised capabilities. A role does not imply that an implementation delivers [=Records=]; an implementation claiming the `resolver` role MAY operate only reserved DIDs ([Reserved State](#section-didoc-reserved)).
 
 An implementation MAY perform more than one RWP role.
 
