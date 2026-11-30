@@ -1,6 +1,19 @@
 {
   "@context": {
     "@version": 1.1,
-    "rwo": "https://w3id.org/recordweb/ontology#"
+    "@protected": true,
+    "rwo": "https://w3id.org/recordweb/ontology#",
+
+    "recordEndpoint": {
+      "@id": "rwo:recordEndpoint",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "currentVersionHash": "rwo:currentVersionHash",
+    "previousVersionHash": "rwo:previousVersionHash",
+
+    "RWPPublicRecordAccess": "rwo:RWPPublicRecordAccess",
+    "RWPRecordReferrers": "rwo:RWPRecordReferrers",
+    "RWPFunctionRegistry": "rwo:RWPFunctionRegistry"
   }
 }
