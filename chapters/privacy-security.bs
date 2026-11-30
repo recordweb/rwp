@@ -13,6 +13,10 @@ The `payload-only` deletion regime removes payload bytes but retains the DID, me
 
 An entry in `referrers` ([Referrers](#subsection-metadata-referrers)) discloses that a referring Record exists and which Version it refers to. Where this information is subject to restrictions, a [=custodian=] MUST NOT disclose it to a requester who is not permitted to see it (see [Access Control](#chapter-access-control)). A `referrers` entry MUST NOT contain personal data.
 
+A `did:rec` identifier is a stable identifier. Anyone who sees the same `<namespace>` and `<recordId>` in different contexts can correlate these contexts. An implementation SHOULD use an opaque `<namespace>` and an opaque `<recordId>` ([Globally resolvable RWP DIDs](#section-identity-global)), and SHOULD NOT reuse one DID for unrelated purposes. A `<versionHash>` or `<contentHash>` segment in a DID discloses to the holder of the DID the version or content to which it refers, and, because the hash is derived from the content, allows a party that knows the content to confirm it.
+
+A DID document discloses its `recordEndpoint` and the `service` entries ([Service entries](#section-security-services)), the timestamps `created` and `updated`, and, for an AgentRecord, its verification methods. The timestamps allow conclusions about the activity of the controller. A resolver SHOULD apply the applicable access policy to a DID document ([Access Control](#chapter-access-control)). The response for a reserved DID ([Reserved State](#section-didoc-reserved)) discloses that the identifier exists, even though no [=Record=] exists.
+
 
 
 ## Security ## {#section-security-considerations}
@@ -22,6 +26,8 @@ The integrity and proof procedures defined in [Integrity and Proofs](#chapter-in
 A notification or other externally received signal that refers to an RWP Record or version is non-authoritative. Before creating, finalising, modifying, deleting, linking to, or otherwise acting on the referenced Record or version, an implementation MUST independently resolve and validate it according to the applicable requirements of this specification.
 
 A JSON-LD context referenced in `@context` is a remote resource. An implementation that retrieves contexts at runtime depends on the availability and integrity of the server that delivers them, and discloses the request to its operator. An implementation SHOULD use locally stored copies of the contexts listed in [[#section-didoc-context]] and SHOULD NOT retrieve them at runtime.
+
+The security of a `did:rec` identifier depends on the DID document history of its controller and on the resolver that serves it. A resolver operator, or a party that can change the registration of a namespace in the GNR, can present a different DID document history than the controller published. A verifier SHOULD retain previously verified DID document versions and SHOULD check the history against a known trust anchor, where one exists ([History Verification](#section-didoc-verification), [Trust Anchor](#section-federation-trust-anchor)). A key that is compromised allows the creation of valid proofs until it is removed by a new DID document version. A verifier therefore SHOULD obtain the current DID document version when it evaluates a proof for a new decision. A `<recordId>` that is reused would allow a different [=Record=] to take the identity of an earlier one; this is prohibited ([DID Format](#section-did-format)).
 
 A change to the content of a published context changes the meaning of the terms without changing any hash. The contexts listed in [[#section-didoc-context]] are therefore versioned by URI, and the content of a published version MUST NOT change.
 

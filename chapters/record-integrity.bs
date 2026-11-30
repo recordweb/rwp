@@ -83,6 +83,8 @@ In particular, a [=Validation=] of a [=Record=] MUST NOT be represented as a [=V
 
 A [=Version=] identifier MAY additionally be validated by verifying `proof` over `versionHash` against a verification method of the DID document, in accordance with [Cryptographic Procedures](#section-integrity-proof).
 
+A [=Content=] identifier is a DID that contains a `versionHash` and a `contentHash` ([Version Hash and Content Hash component](#section-identity-hash)). A [=Version=] identifier is a DID that contains a `versionHash` and no `contentHash`.
+
 
 
 ### Validation Result ### {#subsection-integrity-validation-result}
