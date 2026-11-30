@@ -5,6 +5,8 @@ Issuance is the act by which an issuer declares that a specific content is hande
 
 A Version carrying an `issuance` block is an **issued Version**.
 
+
+
 ## Issuance block ## {#section-issuance-block}
 
 The `issuance` block is a field of the Version. It is part of the [Version Hash Calculation](#section-integrity-versionHash) and is therefore covered by every proof of the Version.
@@ -22,6 +24,8 @@ The `issuance` block is a field of the Version. It is part of the [Version Hash 
 </table>
 
 `validUntil` expresses the validity of the issuance. It does not express the validity of the content. Validity of the content is defined by the schema of the Record type.
+
+
 
 ## Requirements for an issued Version ## {#section-issuance-requirements}
 
@@ -41,6 +45,8 @@ Several issuances of the same content are permitted. Each issuance is a separate
 
 Note: The issuer decides which Representation is issued. Where an issuance is intended for presentation in constrained situations, for example an offline check, the issuer MAY issue a compact Representation that contains only the information needed for that purpose. Such an issuance is created like any other issuance. The size of an Issued Copy depends on the content, the proof, and the `issuance` block. It is not constrained by this specification.
 
+
+
 ## Issued Copy ## {#section-issuance-copy}
 
 An **Issued Copy** is the serialisation of exactly one issued Version, including its `proof` array, as a self-contained artifact. It can be verified without access to the issuing system.
@@ -54,12 +60,14 @@ An Issued Copy:
 
 Note: The complete structure of the Issued Copy artifact, including the provision of verification key material, is subject to a later specification step.
 
+
+
 ## Verification of an Issued Copy ## {#section-issuance-verification}
 
 A verifier MUST:
 
-1. Recalculate the `contentHash` of the Representation according to [Content Hash Calculation](#section-integrity-versionHash).
-2. Recalculate the `versionHash` including the `issuance` block according to [Version Hash Calculation](#section-integrity-contentHash).
+1. Recalculate the `contentHash` of the Representation according to [Content Hash Calculation](#section-integrity-contentHash).
+2. Recalculate the `versionHash` including the `issuance` block according to [Version Hash Calculation](#section-integrity-versionHash).
 3. Verify at least one proof according to [Proof Procedure](#section-integrity-proof).
 4. Evaluate `validUntil`, if present, according to its own policy.
 

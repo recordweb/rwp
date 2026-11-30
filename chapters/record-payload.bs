@@ -44,19 +44,19 @@ Each [=Payload=] entry:
 {
   "payload": [
     {
-      "versionHash": "sha256:a86a4b1e25a3b436522a5047e8bf6c485ca502dfeff65fe7a5783228d16fb3e2",
+      "versionHash": "sha256:b35ddc0d728e0d6147e42a5ba224ac4952e0c84b3ecb76b0a00541afbb18395e",
       "state": "finalized",
       "parents": [],
-      "createdAt": "2026-10-28T10:29:00Z",
-      "modifiedAt": "2026-10-28T10:29:00Z",
+      "createdAt": "2026-11-05T00:00:00Z",
+      "modifiedAt": "2026-11-05T00:00:00Z",
       "proof": [
         {
           "type": "DataIntegrityProof",
           "cryptosuite": "eddsa-jcs-2022",
-          "created": "2026-10-28T10:29:00Z",
+          "created": "2026-11-05T00:00:00Z",
           "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
           "proofPurpose": "assertionMethod",
-          "proofValue": "zfLVYZBoebLUnYAHvno1KNdAQztgotFQV9AW1CKNEb2ueqH8xor3PXt971utE9WQyyXcZsEEA3q3VmL5sUi3MSNU"
+          "proofValue": "z2bwCBiKytCaBSE91xjytBqf7WXLaB8Tfvt4arHRYcXe7h4UzdSUGZfLTmbmD5rNN4MGedS7fmUS9z7LzhFHpMWFq"
         }
       ],
       "representations": [

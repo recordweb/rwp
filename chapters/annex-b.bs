@@ -14,6 +14,7 @@ An existing application does not have to change its data model to take part in R
 The following sections show the calculation steps. The code is illustrative, not normative and not production ready. For a usable example, see: [https://github.com/recordweb/recordweb-org/tree/main/tools](https://github.com/recordweb/recordweb-org/tree/main/tools)
 
 
+
 ## Calculating hashes ## {#annex-b-hashes}
 
 All three hashes use the same pattern: select the fields defined for the hash, serialise them as canonical JSON ([[RFC8785]]), and calculate SHA-256 over the UTF-8 bytes.
@@ -59,6 +60,7 @@ version.versionHash = sha(pick(version,
 ```
 
 
+
 ## Test vectors for hashes ## {#annex-b-vectors-hash}
 
 The following values allow an implementer to check the calculation.
@@ -74,6 +76,7 @@ Input: `content` is the string `# Hello RecordWeb` followed by a line feed, `for
 Note: The versionHash input uses the prefixed form `sha256:` plus the full 64-character `contentHash`. The shortened form above is for display only.
 
 Same input without `role`: canonical input `{"content":"# Hello RecordWeb\n","format":"text/markdown","primary":true}`, contentHash `b6c2109c5f51404a685f7fd3d60b2e66ae217f3e9cb2945f19ad16758f28ef22`.
+
 
 
 ## Complete example: SchemaRecord and instance ## {#annex-b-example}
@@ -95,6 +98,7 @@ This example consists of two finalized Records in the namespace `d2d14675-50c9-4
 The instance carries this content: `{"title": "Hello RecordWeb", "description": "First instance of the SampleRecord type."}`. It conforms to the `jsonSchema` of the SchemaRecord (`title` required, `description` optional, no other properties).
 
 
+
 ## Retrieving the example Records ### {#annex-b-retrieval}
 
 Both Records and their DID documents are published by a productive resolver. The namespace `d2d14675-50c9-463d-b564-1ea50644c836` is registered with the resolver endpoint `https://recordweb.org/resolver/did`. The complete documents, including all fields not shown in the table above, can therefore be retrieved at any time. An implementer can use them as reference data and recalculate every hash and the signature.
@@ -112,6 +116,21 @@ curl -s https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c
 ```
 
 The `currentVersionHash` member of the DID document equals the `versionHash` of the last Version in the Record. The `recordHash` in the Record is the value given in the table. These resolver URLs are stable for the lifetime of the example; the Records are finalized and are not modified.
+
+
+
+## Signing ## {#annex-b-signing}
+
+The `proof` follows `eddsa-jcs-2022`:
+
+1. Build the proof configuration: `type`, `cryptosuite`, `created` (= `modifiedAt` of the Version), `verificationMethod`, `proofPurpose` (= `assertionMethod`).
+2. Take the Version without `proof`.
+3. Calculate SHA-256 over the canonical JSON of each, and concatenate: configuration hash first, then Version hash (64 bytes).
+4. Sign these bytes with Ed25519 and encode the signature as multibase base58btc (prefix `z`) in `proofValue`.
+5. Recalculate `recordHash`.
+
+The signature is deterministic: signing the same input again yields the same `proofValue`.
+
 
 
 ## Signing a DID document ## {#annex-b-signing-didoc}

@@ -146,7 +146,7 @@ A verifier checking a DID document version MUST:
 5. where the verifier holds a trust anchor for the DID document (the `versionHash` of its first version, for example from [[#annex-root-agent]]), check that the first version of the chain has this `versionHash`.
 
 The verification method of a proof MUST be listed in capabilityInvocation of
-(a) (a) the preceding DID document version, if the DID document belongs to an AgentRecord. For the first version, and for the first version that carries a proof where no preceding version carries a proof (see [Reserved State](#section-didoc-reserved)), it is the version itself.
+(a) the preceding DID document version, if the DID document belongs to an AgentRecord. For the first version, and for the first version that carries a proof where no preceding version carries a proof (see [Reserved State](#section-didoc-reserved)), it is the version itself.
 (b) the current DID document of one of its controllers, for any other DID document.
 
 
@@ -165,7 +165,6 @@ This specification defines the following `type` values. Their terms are defined 
   <thead><tr><th>type</th><th>Meaning</th></tr></thead>
   <tbody>
     <tr><td><code>RWPPublicRecordAccess</code></td><td>Endpoint returning a restricted or public view of the [=Record=] for requesters without full access rights</td></tr>
-    <tr><td><code>RWPRecordReferrers</code></td><td>Endpoint returning all finalised `RelationRecords` ([=CaseRecord=] and [=AssertionRecord=]) referring to this [=Record=] within the same namespace. The response contains a list of records each with a list of finalised versions</td></tr>
     <tr><td><code>RWPRecordReferrers</code></td><td>Endpoint returning all finalised `RelationRecords` ([=CaseRecord=] and [=AssertionRecord=]) referring to this [=Record=] within the same namespace. The response contains a list of records each with a list of finalised versions. The metadata field [`referrers`](#subsection-metadata-referrers) is a portable snapshot of such pointers and does not replace this service</td></tr>    <tr><td><code>RWPFunctionRegistry</code></td><td>Endpoint returning a machine-readable list of the functions supported for the [=Record=], derived from the `capabilities` of its [=SchemaRecord=] (see [SchemaRecord](#chapter-schemarecord))</td></tr>
   </tbody>
 </table>

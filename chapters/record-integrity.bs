@@ -104,7 +104,7 @@ The following example records a successful [=Validation=] of one [=Version=]:
 
 <pre class='example json' title='Validation result'>
 {
-  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
+  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:c389769378c1622ef1d0d7d25c2dee595400bfef6839b5a0cf03af1ee88a2e45",
   "validationType": "signature",
   "validationTimestamp": "2026-09-16T12:55:00Z",
   "validationResponse": 200
@@ -115,7 +115,7 @@ The following example records a [=Validation=] with a failed dependency:
 
 <pre class='example json' title='Validation result with error'>
 {
-  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
+  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:c389769378c1622ef1d0d7d25c2dee595400bfef6839b5a0cf03af1ee88a2e45",
   "validationType": "signature",
   "validationTimestamp": "2026-10-07T10:00:00Z",
   "validationResponse": 424,
@@ -207,7 +207,7 @@ A [=Proof=] MUST be a Data Integrity proof as defined by [[VC-DATA-INTEGRITY]] a
     "created": "2026-10-26T18:20:00Z",
     "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
     "proofPurpose": "assertionMethod",
-    "proofValue": "zPkfn4jxbW8fYn84s3hDZ73nafs9tMgti3hQ5vm4RFpsYbDjf1ZrnzosLt66TrVEmtS5yiZMacVwx4MiNjyigUM7"
+    "proofValue": "zGqDKqnUK1j7fB3sDZNd2znYYsQU8hG87qWuo34FvgdwpMYQ1NsoeuCPiY3q1w7xrCBXTLTqUbEmkFd7xELSgUge"
   }]
 }
 </pre>
