@@ -4,11 +4,15 @@ Privacy and Security Considerations {#chapter-privacy-security}
 RWP defines integrity, provenance, and interoperability requirements for Records. It does not define a general authorisation, confidentiality, key management, transport-security, retention, or data-protection regime. Implementations MUST apply the legal, organisational, and technical safeguards applicable to their deployment.
 
 
+
 ## Privacy ## {#section-privacy-considerations}
 
 A `did:rec` identifier MUST NOT contain personal data or other information whose disclosure is restricted by the applicable rules.
 
 The `payload-only` deletion regime removes payload bytes but retains the DID, metadata, and version graph. An implementation MUST NOT represent a `payload-only` deletion as full deletion of the Record.
+
+An entry in `referrers` ([Referrers](#subsection-metadata-referrers)) discloses that a referring Record exists and which Version it refers to. Where this information is subject to restrictions, a [=custodian=] MUST NOT disclose it to a requester who is not permitted to see it (see [Access Control](#chapter-access-control)). A `referrers` entry MUST NOT contain personal data.
+
 
 
 ## Security ## {#section-security-considerations}
@@ -20,6 +24,7 @@ A notification or other externally received signal that refers to an RWP Record 
 A JSON-LD context referenced in `@context` is a remote resource. An implementation that retrieves contexts at runtime depends on the availability and integrity of the server that delivers them, and discloses the request to its operator. An implementation SHOULD use locally stored copies of the contexts listed in [[#section-didoc-context]] and SHOULD NOT retrieve them at runtime.
 
 A change to the content of a published context changes the meaning of the terms without changing any hash. The contexts listed in [[#section-didoc-context]] are therefore versioned by URI, and the content of a published version MUST NOT change.
+
 
 
 ## Service entries ## {#section-security-services}

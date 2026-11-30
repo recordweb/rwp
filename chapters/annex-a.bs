@@ -13,7 +13,7 @@ The text of this specification and its interpretation are still under active rev
 
 ## Record Schema ## {#annex-record-schema}
 
-The JSON Schema for the [=Record=], Version and Metadata structures is published at [https://recordweb.org/schemas/rwp/1.0/record.json](https://recordweb.org/schemas/rwp/1.0/record.json). The `$id` of the schema is this URL. This version of RWP refers to the file whose SHA-256 value is `sha256:9e4e68fce9df8b393def345debb43ed18e2256f4b29c61fdc80fb38d1ff2569c`. The value is calculated over the serialisation of the file according to [[RFC8785]] ([[#section-integrity-hashing]]).
+The JSON Schema for the [=Record=], Version and Metadata structures is published at [https://recordweb.org/schemas/rwp/1.0/record.json](https://recordweb.org/schemas/rwp/1.0/record.json). The `$id` of the schema is this URL. This version of RWP refers to the file whose SHA-256 value is `sha256:4deed840abf362f2b23594a6939cbe8fe59c098339f82a9297b090bfe6da8141`. The value is calculated over the serialisation of the file according to [[RFC8785]] ([[#section-integrity-hashing]]).
 
 This schema defines structural validation only. The requirements for hashes, proofs and states are defined in [[#chapter-integrity]] and [[#section-payload-states]].
 
