@@ -133,7 +133,7 @@ A source-provenance statement MUST contain:
   "sourceId": "PROJ-1234",
   "sourceObjectType": "jira:Issue",
   "capturedAt": "2026-08-13T00:00:00Z",
-  "capturedBy": "did:rwp:example.org:source-adapter-001",
+  "capturedBy": "did:rec:example.org:source-adapter-001",
   "sourceIntegrity": "platform-versioned"
 }
 ```
@@ -337,7 +337,7 @@ The SchemaRecord for a ConformanceRecord MUST require at least the following pay
 ```json
 {
   "subject": {
-    "implementationDid": "did:rwp:example.org:implementation-001",
+    "implementationDid": "did:rec:example.org:implementation-001",
     "productName": "Example Product",
     "productVersion": "1.2.3"
   },
@@ -357,12 +357,12 @@ The SchemaRecord for a ConformanceRecord MUST require at least the following pay
   "assessment": {
     "method": "self-attested",
     "assurance": "self-attested",
-    "testSuite": "did:rwp:recordweb.org:test-suite:0.0.3",
+    "testSuite": "did:rec:recordweb.org:test-suite:0.0.3",
     "tool": "Example Validator",
     "toolVersion": "1.0.0",
     "testedAt": "2026-08-13T00:00:00Z"
   },
-  "attester": "did:rwp:example.org:implementation-001",
+  "attester": "did:rec:example.org:implementation-001",
   "issuedAt": "2026-08-13T00:00:00Z",
   "expiresAt": null,
   "evidence": [

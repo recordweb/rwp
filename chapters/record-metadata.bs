@@ -9,14 +9,14 @@ Metadata is organised into three groups: `core`, `governance`, and `extensions`.
 {
   "metadata": {
     "core": {
-      "recordType": "did:rwp:2fe14680-575a-4da4-aa65-6e72e0866e9b:5264d2c3-d3b1-411c-829f-90e61165251a",
+      "recordType": "did:rec:2fe14680-575a-4da4-aa65-6e72e0866e9b:5264d2c3-d3b1-411c-829f-90e61165251a",
       "schemaVersion": "sha256:a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae",
       "transit": "internal"
     },
     "governance": {
-      "owner": "did:rwp:bern.ch:unit-baubewilligung",
+      "owner": "did:rec:bern.ch:unit-baubewilligung",
       "classification": "internal",
-      "retentionPolicy": "did:rwp:bern.ch:retention-bauakten-30y",
+      "retentionPolicy": "did:rec:bern.ch:retention-bauakten-30y",
       "tags": ["building-permit", "parcel-451", "2026"]
     },
     "extensions": []

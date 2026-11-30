@@ -21,11 +21,11 @@ The content of a Version of a DeletionRecord is a JSON object in the primary rep
 
 <pre class="example json" title="DeletionRecord content">
 {
-  "targetDid": "did:rwp:bern.ch:f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "targetDid": "did:rec:bern.ch:f47ac10b-58cc-4372-a567-0e02b2c3d479",
   "targetVersions": [ "sha256:&lt;versionHash-1&gt;", "sha256:&lt;versionHash-2&gt;" ],
   "deletionRegime": "payload-only",
   "legalBasis": "GDPR Art. 17 (Right to erasure)",
-  "approvedBy": "did:rwp:bern.ch:unit-legal",
+  "approvedBy": "did:rec:bern.ch:unit-legal",
   "deletedAt": "2026-06-01T10:00:00Z",
   "retainedFields": [ "did", "metadata", "versionGraph" ]
 }

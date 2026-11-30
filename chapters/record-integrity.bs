@@ -65,7 +65,7 @@ Note: RWP does not require a Consumer to perform a Validation, does not prescrib
 
 ### Validation Object ### {#subsection-integrity-validation-object}
 
-A [=Validation=] applies to exactly one `validationObject` identified by a `did:rwp` identifier.
+A [=Validation=] applies to exactly one `validationObject` identified by a `did:rec` identifier.
 
 The type of the identified object determines the applicable integrity calculation:
 
@@ -84,7 +84,7 @@ A [=Version=] identifier MAY additionally be validated by verifying `proof` over
 
 When a [=Consumer=] retains or exchanges the result of a [=Validation=], the result MUST contain:
 
-- `validationObject`, containing the `did:rwp` identifier of the validated object;
+- `validationObject`, containing the `did:rec` identifier of the validated object;
 - `validationType`, containing ether `integrity` or `signature`, depending on the kind of validation;
 - `validationTimestamp`, containing the date and time at which the [=Consumer=] performed the [=Validation=]; and
 - `validationResponse`, containing one of the [=Validation=] response codes defined in this Section.
@@ -99,7 +99,7 @@ The following example records a successful [=Validation=] of one [=Version=]:
 
 <pre class='example json' title='Validation result'>
 {
-  "validationObject": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
+  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
   "validationType": "signature",
   "validationTimestamp": "2026-09-16T12:55:00Z",
   "validationResponse": 200
@@ -110,11 +110,11 @@ The following example records a [=Validation=] with a failed dependency:
 
 <pre class='example json' title='Validation result with error'>
 {
-  "validationObject": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
+  "validationObject": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
   "validationType": "signature",
   "validationTimestamp": "2026-10-07T10:00:00Z",
   "validationResponse": 424,
-  "dependency": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-2",
+  "dependency": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-2",
   "reason": "key-not-resolvable"
 }
 </pre>
@@ -197,7 +197,7 @@ A [=Proof=] MUST be a Data Integrity proof as defined by [[VC-DATA-INTEGRITY]] a
     "type": "DataIntegrityProof",
     "cryptosuite": "eddsa-jcs-2022",
     "created": "2026-10-26T18:20:00Z",
-    "verificationMethod": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1",
+    "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
     "proofPurpose": "assertionMethod",
     "proofValue": "zPkfn4jxbW8fYn84s3hDZ73nafs9tMgti3hQ5vm4RFpsYbDjf1ZrnzosLt66TrVEmtS5yiZMacVwx4MiNjyigUM7"
   }]
@@ -208,7 +208,7 @@ A [=Proof=] MUST be a Data Integrity proof as defined by [[VC-DATA-INTEGRITY]] a
 
 **Multiple proofs.** A [=Version=] MAY carry several [=Proofs=], for example from an institution and from a notary. Each [=Proof=] is calculated independently over the unsecured document, never over another [=Proof=]. Each [=Proof=] MUST be verifiable on its own.
 
-**DID document versions.** The same procedure applies to the [=Proofs=] of DID document versions. A DID document version MUST carry at least one [=Proof=]. The unsecured document is the DID document version excluding `proof`. For a DID document version, the proof configuration contains the @context of the DID document, as defined by eddsa-jcs-2022.
+**DID document versions.** The same procedure applies to the [=Proofs=] of DID document versions. A DID document version MUST carry at least one [=Proof=]. The unsecured document is the DID document version excluding `proof`. For a DID document version, the proof configuration contains the @context of the DID document, as defined by eddsa-jcs-2022. The `@context` is not part of the `proof` object in the DID document.
 
 **Verification.** A [=Verifier=] MUST recalculate the `versionHash` according to [Version Hash Calculation](#section-integrity-versionHash). It MUST then verify at least one [=Proof=] against the resolved verification method. A [=Verifier=] decides according to its own trust policy which verification methods it accepts. A successful [=Proof=] verification establishes that the holder of the verification method key signed this [=Version=]. It does not establish the authority of that holder. Evaluation of the key state at a given past time is outside the scope of this section.
 

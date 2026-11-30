@@ -20,7 +20,7 @@ For every Record, a <dfn>DID Document</dfn> MUST exist. A DID document is a chai
     <tr><td><code>proof</code></td><td>MUST (when finalized, unless the schema defines signaturePolicy none)</td><td>One or more Data Integrity proofs over the DID document. See [Proof Procedure](#section-integrity-proof)</td></tr>
     <tr><td><code>service</code></td><td>MAY</td><td>Array of service entries according to [[DID-CORE]] (<code>id</code>, <code>type</code>, <code>serviceEndpoint</code>) declaring additional, optional access channels (see [Service Entries](#section-didoc-service))</td></tr>
     <tr><td><code>controller</code></td><td>MAY</td><td>AgentRecord(s) that control this DID document, per [[DID-CORE]]. Proofs of this DID document are verified against the DID documents of the controllers.</td></tr>
-    <tr><td><code>verificationMethod</code></td><td>MAY</td><td>Per [[DID-CORE]]. Each entry MUST contain `id` (DID URL), `type` Multikey, `controller` (DID of the AgentRecord) and `publicKeyMultibase`. MUST be present for every key used to sign.</td></tr>
+    <tr><td><code>verificationMethod</code></td><td>MAY</td><td>Per [[DID-CORE]]. Each entry MUST contain `id` (DID URL), `type` Multikey, `controller` (DID of the AgentRecord) and `publicKeyMultibase`. MUST be present for every key used to sign. Only the DID document of an AgentRecord contains `verificationMethod` entries (see [Proof Procedure](#section-integrity-proof)).</td></tr>
     <tr><td><code>assertionMethod</code></td><td>MAY</td><td>Verification methods allowed for Version proofs (proofPurpose assertionMethod).</td></tr>
     <tr><td><code>capabilityInvocation</code></td><td>MAY</td><td>Verification methods allowed for proofs of DID document versions (proofPurpose capabilityInvocation).</td></tr>
   </tbody>
@@ -34,22 +34,29 @@ For every Record, a <dfn>DID Document</dfn> MUST exist. A DID document is a chai
     "https://w3id.org/security/data-integrity/v2",
     "https://w3id.org/recordweb/contexts/v1"
   ],
-  "id": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
+  "id": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
   "recordEndpoint": [
-    "https://recordweb.org/resolver/records/"
+    "https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/agent-recordweb-trust-association"
   ],
-  "created": "2026-10-26T18:20:00Z",
-  "updated": "2026-10-26T18:20:00Z",
-  "currentVersionHash": "sha256:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895",
-  "proof": [],
-  "verificationMethod": [{
-    "id": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1",
-    "type": "Multikey",
-    "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
-    "publicKeyMultibase": "z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP"
-  }],
-  "assertionMethod": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1" ],
-  "capabilityInvocation": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1" ]
+  "created": "2026-11-05T00:00:00Z",
+  "updated": "2026-11-05T00:00:00Z",
+  "currentVersionHash": "sha256:c389769378c1622ef1d0d7d25c2dee595400bfef6839b5a0cf03af1ee88a2e45",
+  "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
+  "verificationMethod": [
+    {
+      "id": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
+      "type": "Multikey",
+      "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
+      "publicKeyMultibase": "z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP"
+    }
+  ],
+  "assertionMethod": [
+    "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1"
+  ],
+  "capabilityInvocation": [
+    "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1"
+  ],
+  "proof": []
 }
 </pre>
 
@@ -78,9 +85,9 @@ The RWP context defines the following terms, which are not defined by the other 
 
 The vocabulary is defined by [[RWO]]. A JSON-LD processor drops terms that no context defines when it expands a document. Without the RWP context, the RWP properties and service types are therefore not part of the expanded graph and cannot be queried as linked data.
 
-The RWP context URI is versioned. The content of a context has no impact on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. The `@context` array itself is part of the `versionHash` input and, through the proof configuration of eddsa-jcs-2022, of the signed data. An incompatible change requires a new URI.
+The RWP context URI is versioned. The content of a published version MUST NOT change. An incompatible change requires a new URI.
 
-The context has no impact on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. A verifier MUST NOT retrieve a context to calculate a `versionHash` or to verify a `proof`. The array itself is part of the `versionHash` input (see [versionHash](#section-didoc-versionhash)). An implementation that processes the DID document as JSON-LD SHOULD use locally stored copies of the contexts.
+The content of a context has no influence on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. The `@context` array itself is part of the `versionHash` input and, through the proof configuration of `eddsa-jcs-2022`, of the signed data. A verifier MUST NOT retrieve a context to calculate a `versionHash` or to verify a `proof`. An implementation that processes the DID document as JSON-LD SHOULD use locally stored copies of the contexts.
 
 
 ## History ## {#section-didoc-history}
@@ -101,7 +108,7 @@ A new version MUST reference the current latest version as `previousVersionHash`
 
 The `versionHash` identifies a DID document version and is calculated as follows:
 
-1. Serialise the DID document fields `@context`, `id`, `controller`, `recordEndpoint`, `service`, `verificationMethod`, `assertionMethod`, `capabilityInvocation`, `created`, `updated`, `currentVersionHash`, `previousVersionHash`, and `proof` as canonical JSON ([[RFC8785]]). Fields not present are omitted. The value of `@context` is serialised as given, as an array of strings. The contexts are not retrieved or processed.
+1. Serialise the DID document fields `@context`, `id`, `controller`, `recordEndpoint`, `service`, `verificationMethod`, `assertionMethod`, `capabilityInvocation`, `created`, `updated`, `currentVersionHash`, `previousVersionHash`, and `proof` as canonical JSON ([[RFC8785]]). Fields not present are omitted. The value of `@context` is serialised as given, as an array of strings. The contexts are not retrieved or processed. The `proof` is created over the DID document version without `proof`. The `versionHash` is calculated afterwards, over the fields including `proof`.
 2. Calculate SHA-256 over the result.
 3. Encode the digest as `sha256:` followed by 64 lowercase hexadecimal characters.
 
@@ -120,6 +127,7 @@ A verifier checking a DID document version MUST:
 2. check that `previousVersionHash` equals the `versionHash` of the predecessor;
 3. verify at least one `proof` as defined in [Proof Procedure](#section-integrity-proof);
 4. check that `updated` is later than `updated` of the predecessor.
+5. where the verifier holds a trust anchor for the DID document (the `versionHash` of its first version, for example from [[#annex-root-agent]]), check that the first version of the chain has this `versionHash`.
 
 The verification method of a proof MUST be listed in capabilityInvocation of
 (a) the preceding DID document version, if the DID document belongs to an AgentRecord. For the first version it is the version itself.
@@ -154,7 +162,7 @@ A DID document MUST NOT be treated as immutable in the sense of a fixed resoluti
 
 An implementation claiming the [=resolver=] role MUST provide a DID resolver that:
 
-- Resolves DIDs of the method `rwp` and returns the associated DID document
+- Resolves DIDs of the method `rec` and returns the associated DID document
 - Delivers the DID document as JSON-LD in accordance with [[DID-CORE]], with the `@context` defined in [JSON-LD Context](#section-didoc-context)
 - Where the DID document contains a `service` property, delivers it as part of the DID document.
 - Supports the resolver options `versionHash` and `versionTime`

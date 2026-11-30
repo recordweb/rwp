@@ -12,19 +12,19 @@ A denied access is not an integrity result. How a denial is communicated is defi
 
 ## Access Policy Block ## {#section-access-policy}
 
-An implementation claiming this optional capability MAY carry the `accessPolicy` block as an entry in the [=Record=]'s `metadata.extensions` array (see [metadata.extensions](#section-metadata-extensions)), using the reserved type identifier `did:rwp:recordweb.org:extension-access-policy`:
+An implementation claiming this optional capability MAY carry the `accessPolicy` block as an entry in the [=Record=]'s `metadata.extensions` array (see [metadata.extensions](#section-metadata-extensions)), using the reserved type identifier `did:rec:recordweb.org:extension-access-policy`:
 
 <pre class='example json' title='accessPolicy'>
 {
-  "type": "did:rwp:recordweb.org:extension-access-policy",
+  "type": "did:rec:recordweb.org:extension-access-policy",
   "accessPolicy": {
     "visibility": "restricted",
     "readAccess": [
-      "did:rwp:bern.ch:unit-legal",
-      "did:rwp:bern.ch:unit-planning"
+      "did:rec:bern.ch:unit-legal",
+      "did:rec:bern.ch:unit-planning"
     ],
     "writeAccess": [
-      "did:rwp:bern.ch:user-petra-muster"
+      "did:rec:bern.ch:user-petra-muster"
     ],
     "delegationAllowed": true,
     "expiresAt": null

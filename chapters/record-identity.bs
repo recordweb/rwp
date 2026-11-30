@@ -19,7 +19,7 @@ This identity:
 The identity of a [=Record=] MUST be expressed as a Decentralized Identifier (DID) in accordance with [[DID-CORE]].
 
 **Normative format:**
-`did:rwp:<namespace>:<recordId>[:<versionHash>][:<contentHash>]`
+`did:rec:<namespace>:<recordId>[:<versionHash>][:<contentHash>]`
 
 The `<namespace>` component identifies the resolution scope of the DID.
 The `<recordId>` component identifies a Record within that scope.
@@ -33,7 +33,7 @@ The `<contentHash>` component MUST NOT be part of the identity a Record, identif
   </thead>
   <tbody>
     <tr>
-      <td><code>did:rwp:</code></td>
+      <td><code>did:rec:</code></td>
       <td>MUST</td>
       <td>fixed, lowercase</td>
       <td>MUST be prefixed exactly as shown; no uppercase variants permitted</td>
@@ -73,13 +73,13 @@ The `<contentHash>` component MUST NOT be part of the identity a Record, identif
 
 <pre class='example text' title='DID Format'>
 Global:
-did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b
+did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association
 
 Global with versionHash:
-did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895
+did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association:474425f9f1f2d1fe78bcec3f41a579c02d5261161c489ab22296980075f37895
 
 Local
-did:rwp:example.com:f47ac10b
+did:rec:example.com:f47ac10b
 </pre>
 
 ## Globally resolvable RWP DIDs ## {#section-identity-global}

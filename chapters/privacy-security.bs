@@ -6,7 +6,7 @@ RWP defines integrity, provenance, and interoperability requirements for Records
 
 ## Privacy ## {#section-privacy-considerations}
 
-A `did:rwp` identifier MUST NOT contain personal data or other information whose disclosure is restricted by the applicable rules.
+A `did:rec` identifier MUST NOT contain personal data or other information whose disclosure is restricted by the applicable rules.
 
 The `payload-only` deletion regime removes payload bytes but retains the DID, metadata, and version graph. An implementation MUST NOT represent a `payload-only` deletion as full deletion of the Record.
 
