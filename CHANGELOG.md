@@ -6,6 +6,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.0.x] – 2026-12-dd
+
+Implemented CfC 13 outcomes. See
+- [RWP#54](https://github.com/recordweb/rwp/issues/54)
+
+
 ## [0.0.17] – 2026-11-18
 
 Implemented CfC 12 outcomes. See

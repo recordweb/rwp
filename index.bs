@@ -35,6 +35,12 @@ Version History: https://github.com/recordweb/rwp/commits/main/index.bs
       "href": "https://www.iso.org/standard/62542.html",
       "date": "2016"
   },
+  "JSON-LD11": {
+      "title": "JSON-LD 1.1",
+      "href": "https://www.w3.org/TR/json-ld11/",
+      "publisher": "W3C",
+      "date": "2020"
+  },
   "JSON-SCHEMA": {
       "title": "JSON Schema: A Media Type for Describing JSON Documents",
       "href": "https://json-schema.org/draft/2020-12/json-schema-core",
@@ -74,6 +80,12 @@ Version History: https://github.com/recordweb/rwp/commits/main/index.bs
       "title": "RecordWeb Concept (RWC)",
       "authors": ["RecordWeb CG"],
       "href": "https://recordweb.github.io/rwc/",
+      "status": "CG-DRAFT"
+  },
+  "RWO": {
+      "title": "RecordWeb Ontology (RWO)",
+      "authors": ["RecordWeb CG"],
+      "href": "https://w3id.org/recordweb/ontology",
       "status": "CG-DRAFT"
   },
   "VC-DATA-INTEGRITY": {

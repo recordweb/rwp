@@ -9,7 +9,7 @@ An existing application does not have to change its data model to take part in R
 1. Assign a stable DID to each object that is to be exposed.
 2. Build a Version with at least one Representation from the current data.
 3. Calculate `contentHash`, `versionHash` and `recordHash` as defined in [[#chapter-integrity]].
-4. Serve the DID document and the Record over HTTP as defined in [[#chapter-didoc]].
+4. Serve the DID document and the Record over HTTP as defined in [[#chapter-didoc]], with the @context array defined in [[#section-didoc-context]].
 
 The following sections show the calculation steps. The code is illustrative, not normative and not production ready. For a usable example, see: [https://github.com/recordweb/recordweb-org/tree/main/tools](https://github.com/recordweb/recordweb-org/tree/main/tools)
 
@@ -25,6 +25,7 @@ Rules that implementations commonly get wrong:
 * `proof` is not part of the `versionHash`. It is part of the `recordHash`, because it is part of `payload`. The `recordHash` therefore has to be recalculated after signing.
 * The order is fixed: `contentHash`, then `versionHash`, then (after signing) `recordHash`.
 * Timestamps are used exactly as stored. Do not reformat them.
+* The `@context` of a DID document is part of the `versionHash` input. It is serialised as the array of strings as given. Contexts are not retrieved or expanded for hashing or for verifying a `proof`.
 
 ```js
 import { createHash } from 'node:crypto';
@@ -110,7 +111,7 @@ curl -s https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50
 curl -s https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/a95437ee-25e4-469a-a2e1-c2b250b21e15
 ```
 
-The `currentVersion` member of the DID document equals the `versionHash` of the last Version in the Record. The `recordHash` in the Record is the value given in the table. These resolver URLs are stable for the lifetime of the example; the Records are finalized and are not modified.
+The `currentVersionHash` member of the DID document equals the `versionHash` of the last Version in the Record. The `recordHash` in the Record is the value given in the table. These resolver URLs are stable for the lifetime of the example; the Records are finalized and are not modified.
 
 
 ## Signing ## {#annex-b-signing}

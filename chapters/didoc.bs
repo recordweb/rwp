@@ -10,7 +10,7 @@ For every Record, a <dfn>DID Document</dfn> MUST exist. A DID document is a chai
     <tr><th>Field</th><th>Required</th><th>Description</th></tr>
   </thead>
   <tbody>
-    <tr><td><code>@context</code></td><td>MUST</td><td>Array of context URIs. MUST start with https://www.w3.org/ns/did/v1. A DID document that contains a Multikey MUST additionally include https://w3id.org/security/multikey/v1</td></tr>
+    <tr><td><code>@context</code></td><td>MUST</td><td>Ordered array of context URIs as defined in [JSON-LD Context](#section-didoc-context)</td></tr>
     <tr><td><code>id</code></td><td>MUST</td><td>DID of the [=Record=]; identical to the Record DID. MUST NOT change between versions</td></tr>
     <tr><td><code>recordEndpoint</code></td><td>MUST</td><td>Array of URLs at which the [=Record=] can be retrieved. The <code>recordEndpoint</code> and the <code>id</code> together MUST form a full URL.</td></tr>
     <tr><td><code>created</code></td><td>MUST</td><td>ISO 8601 timestamp of DID creation. MUST NOT change between versions</td></tr>
@@ -30,7 +30,9 @@ For every Record, a <dfn>DID Document</dfn> MUST exist. A DID document is a chai
 {
   "@context": [
     "https://www.w3.org/ns/did/v1",
-    "https://w3id.org/security/multikey/v1"
+    "https://w3id.org/security/multikey/v1",
+    "https://w3id.org/security/data-integrity/v2",
+    "https://w3id.org/recordweb/contexts/v1"
   ],
   "id": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
   "recordEndpoint": [
@@ -46,10 +48,39 @@ For every Record, a <dfn>DID Document</dfn> MUST exist. A DID document is a chai
     "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
     "publicKeyMultibase": "z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP"
   }],
-  "assertionMethod": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15#key-1" ],
-  "capabilityInvocation": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15#key-1" ]
+  "assertionMethod": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1" ],
+  "capabilityInvocation": [ "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1" ]
 }
 </pre>
+
+
+## JSON-LD Context ## {#section-didoc-context}
+
+A DID document is serialised as JSON-LD ([[JSON-LD11]]). Its `@context` MUST be an array that contains the following URIs in this order:
+
+<table class="data">
+  <thead><tr><th>#</th><th>Context URI</th><th>Requirement</th><th>Defines</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td><code>https://www.w3.org/ns/did/v1</code></td><td>MUST</td><td>DID Core terms</td></tr>
+    <tr><td>2</td><td><code>https://w3id.org/security/multikey/v1</code></td><td>MUST if a verification method of type <code>Multikey</code> is present, otherwise omitted</td><td><code>Multikey</code>, <code>publicKeyMultibase</code></td></tr>
+    <tr><td>3</td><td><code>https://w3id.org/security/data-integrity/v2</code></td><td>MUST</td><td><code>DataIntegrityProof</code> and the proof terms</td></tr>
+    <tr><td>4</td><td><code>https://w3id.org/recordweb/contexts/v1</code></td><td>MUST</td><td>RWP terms</td></tr>
+  </tbody>
+</table>
+
+The RWP context MUST NOT be omitted or reordered. Further contexts MAY follow it, for example for service types defined by other specifications.
+
+The RWP context defines the following terms, which are not defined by the other contexts:
+
+- the properties `recordEndpoint`, `currentVersionHash` and `previousVersionHash`;
+- the properties `created` and `updated`, mapped to `dcterms:created` and `dcterms:modified`;
+- the service types `RWPPublicRecordAccess`, `RWPRecordReferrers` and `RWPFunctionRegistry` (see [Service Entries](#section-didoc-service)).
+
+The vocabulary is defined by [[RWO]]. A JSON-LD processor drops terms that no context defines when it expands a document. Without the RWP context, the RWP properties and service types are therefore not part of the expanded graph and cannot be queried as linked data.
+
+The RWP context URI is versioned. The content of a published version MUST NOT change. An incompatible change requires a new URI.
+
+The context has no influence on the calculation of the `versionHash` or on the verification of a `proof`. RFC 8785 canonicalises the JSON as given and does not retrieve or interpret contexts. A verifier MUST NOT retrieve a context to calculate a `versionHash` or to verify a `proof`. The array itself is part of the `versionHash` input (see [versionHash](#section-didoc-versionhash)). An implementation that processes the DID document as JSON-LD SHOULD use locally stored copies of the contexts.
 
 
 ## History ## {#section-didoc-history}
@@ -66,11 +97,11 @@ A new DID document version MUST be created, and `currentVersionHash` and `update
 A new version MUST reference the current latest version as `previousVersionHash`. A [=producer=] or [=custodian=] MUST reject a new version whose `previousVersionHash` is not the `versionHash` of the latest version.
 
 
-## versionHash ## {#bsection-didoc-versionhash}
+## versionHash ## {#section-didoc-versionhash}
 
 The `versionHash` identifies a DID document version and is calculated as follows:
 
-1. Serialise the DID document fields `@context`, `id`, `controller`, `recordEndpoint`, `service`, `verificationMethod`, `assertionMethod`, `capabilityInvocation`, `created`, `updated`, `currentVersionHash`, `previousVersionHash`, and `proof` as canonical JSON ([[RFC8785]]). Fields not present are omitted.
+1. Serialise the DID document fields `@context`, `id`, `controller`, `recordEndpoint`, `service`, `verificationMethod`, `assertionMethod`, `capabilityInvocation`, `created`, `updated`, `currentVersionHash`, `previousVersionHash`, and `proof` as canonical JSON ([[RFC8785]]). Fields not present are omitted. The value of `@context` is serialised as given, as an array of strings. The contexts are not retrieved or processed.
 2. Calculate SHA-256 over the result.
 3. Encode the digest as `sha256:` followed by 64 lowercase hexadecimal characters.
 
@@ -103,7 +134,7 @@ The `recordEndpoint` remains the only mandatory access channel. An implementatio
 
 A `service` entry is a declaration of availability. It is not a grant of access. Authorisation for using a declared service MUST remain subject to the applicable access policy (see [Access Control](#chapter-access-control)).
 
-This specification defines the following `type` values:
+This specification defines the following `type` values. Their terms are defined by the [RWP context](#section-didoc-context):
 
 <table class="data">
   <thead><tr><th>type</th><th>Meaning</th></tr></thead>
@@ -114,7 +145,7 @@ This specification defines the following `type` values:
   </tbody>
 </table>
 
-Other `type` values, including protocol-specific ones (for example `DIDCommMessaging` or an MCP-based channel), MAY be used. Their semantics are defined by their respective specifications and are outside the scope of RWP.
+Other `type` values, including protocol-specific ones (for example `DIDCommMessaging` or an MCP-based channel), MAY be used. Their semantics are defined by their respective specifications and are outside the scope of RWP. A DID document using such a type SHOULD include the context that defines it after the RWP context.
 
 A DID document MUST NOT be treated as immutable in the sense of a fixed resolution result, since a new version MAY be created at any time. A specific version, identified by `versionHash`, is immutable.
 
@@ -124,7 +155,7 @@ A DID document MUST NOT be treated as immutable in the sense of a fixed resoluti
 An implementation claiming the [=resolver=] role MUST provide a DID resolver that:
 
 - Resolves DIDs of the method `rwp` and returns the associated DID document
-- Delivers the DID document as JSON-LD in accordance with [[DID-CORE]]
+- Delivers the DID document as JSON-LD in accordance with [[DID-CORE]], with the `@context` defined in [JSON-LD Context](#section-didoc-context)
 - Where the DID document contains a `service` property, delivers it as part of the DID document.
 - Supports the resolver options `versionHash` and `versionTime`
 - Returns HTTP 200 when the DID is known

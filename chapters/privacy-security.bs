@@ -3,17 +3,23 @@ Privacy and Security Considerations {#chapter-privacy-security}
 
 RWP defines integrity, provenance, and interoperability requirements for Records. It does not define a general authorisation, confidentiality, key management, transport-security, retention, or data-protection regime. Implementations MUST apply the legal, organisational, and technical safeguards applicable to their deployment.
 
+
 ## Privacy ## {#section-privacy-considerations}
 
 A `did:rwp` identifier MUST NOT contain personal data or other information whose disclosure is restricted by the applicable rules.
 
 The `payload-only` deletion regime removes payload bytes but retains the DID, metadata, and version graph. An implementation MUST NOT represent a `payload-only` deletion as full deletion of the Record.
 
+
 ## Security ## {#section-security-considerations}
 
 The integrity and proof procedures defined in [Integrity and Proofs](#chapter-integrity) provide evidence of the integrity of a version and, where applicable, of the verification method used to sign it. They do not by themselves establish confidentiality, authorisation, or the substantive correctness of a Record.
 
 A notification or other externally received signal that refers to an RWP Record or version is non-authoritative. Before creating, finalising, modifying, deleting, linking to, or otherwise acting on the referenced Record or version, an implementation MUST independently resolve and validate it according to the applicable requirements of this specification.
+
+A JSON-LD context referenced in `@context` is a remote resource. An implementation that retrieves contexts at runtime depends on the availability and integrity of the server that delivers them, and discloses the request to its operator. An implementation SHOULD use locally stored copies of the contexts listed in [[#section-didoc-context]] and SHOULD NOT retrieve them at runtime.
+
+A change to the content of a published context changes the meaning of the terms without changing any hash. The contexts listed in [[#section-didoc-context]] are therefore versioned by URI, and the content of a published version MUST NOT change.
 
 
 ## Service entries ## {#section-security-services}

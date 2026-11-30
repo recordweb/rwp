@@ -35,6 +35,10 @@ This document does not apply to:
       <td>RWP uses DIDs as the identity mechanism; conformance with W3C DID Core 1.0 is REQUIRED</td>
     </tr>
     <tr>
+      <td>[JSON-LD11]]</td>
+      <td>RWP DID documents are JSON-LD documents. RWP defines a JSON-LD context for its terms ([[#section-didoc-context]]). Processing a DID document as JSON-LD is OPTIONAL. The verification of hashes and proofs does not depend on it.</td>
+    </tr>
+    <tr>
       <td>[[PROVO]]</td>
       <td>RWP lineage MAY be serialised as PROV-O. PROV-O serialisation is not required for RWP conformance.</td>
     </tr>
