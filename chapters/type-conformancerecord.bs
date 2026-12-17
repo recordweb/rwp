@@ -406,6 +406,15 @@ Support for a SystemRecord capability MUST be required only where an implementat
       <td>Not required</td>
       <td>Not required</td>
     </tr>
+    <tr>
+      <td>Dereference a content fragment</td>
+      <td>MUST only when dereferencing</td>
+      <td>MUST for a producer that creates a Link with a content fragment, and when dereferencing</td>
+      <td>MUST only when dereferencing</td>
+      <td>Not required</td>
+      <td>Not required</td>
+      <td>Not required</td>
+    </tr>
   </tbody>
 </table>
 

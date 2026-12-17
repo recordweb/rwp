@@ -1,0 +1,130 @@
+Annex C: Fragment Scheme Registry (normative) {#annex-fragment-registry}
+==========================================
+
+This annex assigns a [=fragment scheme=] to a media type. It is the registry referred to in [[#chapter-fragment]].
+
+
+
+## General rules ## {#section-fragment-registry-general}
+
+For every entry, the following rules apply.
+
+* The media type of a [=content=] is matched on type and subtype. Parameters are ignored for matching.
+* A [=content fragment=] MUST consist of exactly one selector of the scheme. A fragment that combines several selectors, for example with `;` or `&`, is not allowed.
+* A fragment MUST conform to the syntax that this annex permits for the scheme. Features of the scheme that this annex does not permit MUST NOT be used. This includes integrity-check parameters and viewer parameters.
+* A fragment is encoded as a URI fragment as defined in [[RFC3986]]. Characters outside this set MUST be percent-encoded as UTF-8.
+* A fragment is evaluated against the [=content value=] exactly as stored. No normalisation is applied unless this annex says so.
+* A scheme specification that tells an application to ignore, clamp or correct an invalid or out-of-range selection does not apply. A fragment that does not conform to the syntax permitted by this annex is invalid. A valid fragment that selects nothing in the [=content value=] does not resolve.
+
+Error handling follows [Validation and errors](#section-fragment-validation). An invalid fragment results in 400 with the `reason` `fragment-syntax-invalid`. A fragment that does not resolve results in 404 with the `reason` `fragment-not-found`.
+
+<pre class='example code' title='DID with a Fragment of a csv content'>
+    did:rec:<ns>:<recordId>:<versionHash>:<contentHash>#cell=2,2
+</pre>
+
+
+## Entries ## {#section-fragment-registry-entries}
+
+<table class="data">
+  <thead>
+    <tr><th>Media type<th>Scheme<th>Selection<th>Granularity
+  <tbody>
+    <tr><td>`application/json`<td>JSON Pointer ([[RFC6901]])<td>A value of the JSON value<td>Field
+    <tr><td>`text/csv`<td>[[RFC7111]]<td>A row, a column or a cell<td>Field
+    <tr><td>`text/plain; charset=UTF-8`<td>[[RFC5147]]<td>A character range or a line range<td>Position and range
+    <tr><td>`application/pdf` (PDF/A)<td>`page`, `nameddest` ([[RFC3778]])<td>A page or a named destination<td>Page
+    <tr><td>`text/xml`<td>XPointer Framework, `element()` scheme ([[RFC7303]])<td>An element<td>Element
+</table>
+
+
+
+### application/json ### {#subsection-fragment-json}
+
+* Reference model: the JSON value.
+* Syntax: a JSON Pointer in its URI fragment representation ([[RFC6901]], section 6). The empty pointer is not allowed, because the whole value is addressed by the DID URL without a fragment.
+* Arrays are addressed by index. The index is stable, because the [=content=] of a finalized Version is immutable. The member `-` is not allowed.
+* A pointer that selects a member that does not exist does not resolve.
+* Limitation: the pointer selects a value. It does not select a text range inside a string value.
+
+
+
+### text/csv ### {#subsection-fragment-csv}
+
+* Reference model: the CSV text of the decoded `content`, parsed as records and fields according to [[RFC4180]]. A row is a record. A line break inside a quoted field does not start a new row. The first record counts as row 1, also if it contains column names.
+* Syntax: exactly one selector, as defined by the following ABNF ([[RFC5234]]). It is a restriction of [[RFC7111]]. Several selectors separated by `;` are not allowed.
+
+```abnf
+csv-selector = row-selector / col-selector / cell-selector
+row-selector  = "row="  position [ "-" end ]
+col-selector  = "col="  position [ "-" end ]
+cell-selector = "cell=" cell [ "-" end-cell ]
+cell          = position "," position        ; row "," column
+end-cell      = end "," end
+position      = nonzero *DIGIT               ; 1 or greater, no leading zero
+end           = position / "*"
+nonzero       = %x31-39
+```
+
+* Positions start at 1. A range is inclusive. The start of a range MUST NOT be greater than its end. A range that violates this is invalid.
+* `row` selects the records of the range. `col` selects the fields of the columns of the range in every row. `cell` with a single cell selects one field. `cell` with a range selects the rectangle whose upper left cell is the first cell and whose lower right cell is the end cell.
+* The wildcard `*` denotes the last row or column and is allowed only as the end of a range.
+* A selection that includes a row or column beyond the number of rows or columns of the CSV text does not resolve.
+* A field is selected as its parsed value: enclosing quotes are removed and doubled quotes are unescaped.
+* Limitation: a fragment addresses a position, not a column name. A header row has no special meaning.
+
+
+
+### text/plain; charset=UTF-8 ### {#subsection-fragment-text}
+
+* Reference model: the decoded text, as a sequence of Unicode code points. A byte order mark is not part of the text. No Unicode normalisation is applied.
+* Syntax: `char=` or `line=` with a range in which both positions are given, as defined in [[RFC5147]]. Positions start at 0 and identify points between characters or lines. The position form with a single number, an open range and the integrity-check parameters `length` and `md5` are not allowed.
+
+```abnf
+text-selector = ( "char=" / "line=" ) start "," end
+start         = 1*DIGIT                      ; 0 or greater
+end           = 1*DIGIT                      ; greater than start
+```
+
+* Line endings: a line ending is a `CRLF`, an `LF` or a `CR`. A `CRLF` sequence counts as one character. Every line ending counts as one character. A line range includes its line endings.
+* A position that is greater than the length of the text does not resolve.
+* Limitation: the fragment selects positions, not elements. A change of line endings in a later Version changes the positions, but not those of this Version.
+
+
+
+### application/pdf ### {#subsection-fragment-pdf}
+
+* Reference model: the decoded bytes of a PDF/A file.
+* Syntax: `page=<number>` or `nameddest=<name>`, as defined in [[RFC3778]]. `page` addresses the physical page, and the first page is 1. `nameddest` is case-sensitive and MUST name a destination that is defined in the file. All other PDF-open parameters, including zoom, view and search parameters, are not allowed.
+* A page number that exceeds the number of pages, or a name that is not defined, does not resolve.
+* Limitation: the fragment is location-level, not field-level. Its meaning is defined by viewer parameters. It does not select content on a page.
+
+
+
+### text/xml ### {#subsection-fragment-xml}
+
+* Reference model: the XML document that results from parsing the decoded text.
+* Syntax: an XPointer Framework fragment with exactly one `element()` scheme part. The shorthand pointer (barename) is not allowed. Other XPointer schemes are not allowed.
+* A processor MUST NOT retrieve external entities or external DTD subsets when it parses the document for this purpose.
+* An element that does not exist does not resolve.
+* Limitation: `element()` addresses an element by its position in the tree. It does not select attributes or text inside an element.
+
+
+
+## Excluded formats ## {#section-fragment-registry-excluded}
+
+<table class="data">
+  <thead><tr><th>Media type<th>Reason
+  <tbody>
+    <tr><td>`text/markdown`<td>No suitable standard fragment scheme exists.
+    <tr><td>`image/tiff`<td>No suitable standard fragment scheme exists.
+    <tr><td>`image/jp2`<td>No suitable standard fragment scheme exists.
+</table>
+
+A [=content fragment=] on one of these media types is not allowed (see [Fragment scheme](#section-fragment-scheme-selection)).
+
+
+
+## Extending the registry ## {#section-fragment-registry-extension}
+
+A new entry MUST state the scheme, the reference model, the permitted syntax, the normalisation and counting rules, and the limitations. A media type MUST be an archival-grade format (see [[#archival-formats]]) before it can receive an entry. A new entry is a backward-compatible extension of this specification.
+

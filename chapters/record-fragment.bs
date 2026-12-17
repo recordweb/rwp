@@ -1,0 +1,74 @@
+Fragment Addressing {#chapter-fragment}
+=====================================
+
+## Definition ## {#section-fragment-definition}
+
+A [=content fragment=] selects a part of the [=content value=] of exactly one [=content=]. It is expressed as the fragment of a DID URL that follows a `<versionHash>` or a `<versionHash>:<contentHash>` (see [DID Syntax](#section-did-abnf)).
+
+A [=content fragment=]
+* MUST NOT be part of the identity of a Record,
+* MUST NOT alter the target of the [=Hard Link=] it is attached to,
+* MUST NOT change what the `<contentHash>` covers, and
+* is a selector. It is not an integrity-bearing element.
+
+This chapter applies to globally resolvable RWP DIDs. For a locally scoped RWP DID, see [Additional segments](#section-identity-segments).
+
+
+
+## Target of a fragment ## {#section-fragment-target}
+
+The DID URL identifies the [=content=] as defined in [Version Hash Calculation](#section-integrity-versionHash) and [Content Hash Calculation](#section-integrity-contentHash). The Version identified by the `<versionHash>` MUST be finalized (see [Linkability](#subsection-payload-linkability)). If it is not, an error MUST be returned.
+
+A [=content fragment=] MUST NOT be applied to a Representation that contains `ref` or `deleted`. Such a Representation has no `<contentHash>` (see [Representations](#section-payload-representation)).
+
+
+
+## Reference model ## {#section-fragment-reference-model}
+
+A [=content fragment=] applies to the [=content value=]. It does not apply to the envelope `{format, content, primary, role}`.
+
+* For a JSON media type, the reference model is the JSON value.
+* For a textual media type, the reference model is the decoded text (UTF-8).
+* For a binary media type, the reference model is the decoded bytes. It is not the Base64 string.
+
+
+
+## Fragment scheme ## {#section-fragment-scheme-selection}
+
+A [=content fragment=] MUST be interpreted according to the [=fragment scheme=] that [[#annex-fragment-registry]] assigns to the media type of the [=content=]. The media type is matched on type and subtype. Parameters such as `profile` and `charset` are ignored for matching.
+
+A media type without an entry in [[#annex-fragment-registry]] does not allow a [=content fragment=]. An implementation MUST NOT interpret a fragment for such a media type.
+
+A media type receives a [=fragment scheme=] only if it is listed as an archival-grade format (see [Archival-grade formats](#section-payload-archival-formats)).
+
+
+
+## Where fragments are allowed ## {#section-fragment-use}
+
+A DID URL with a [=content fragment=] MAY be used
+
+* as `subject` or `object` of an AssertionRecord ([Subject and Object](#section-assertionrecord-resources)), and
+* as a Link of a CaseRecord ([Case Links](#section-caserecord-links)),
+
+within the constraints of the applicable predicate and schema.
+
+A DID URL with a [=content fragment=] MUST NOT be used as `subject` of a StatusAssertion ([Scope of the Subject](#section-statusassertion-scope), [Status Determination](#section-statusassertion-determination)). A fragment that refers to a verification method of a DID document is not a [=content fragment=] and remains allowed. Other uses are not defined.
+
+
+
+## Resolution and dereferencing ## {#section-fragment-dereferencing}
+
+A resolver resolves the DID without the fragment. It does not interpret a [=content fragment=] (see [Resolver Requirements](#section-didoc-resolver)). The party that holds the [=content=] dereferences the fragment. This is the [=consumer=] or the [=verifier=].
+
+
+
+## Validation and errors ## {#section-fragment-validation}
+
+Validation of a DID URL with a [=content fragment=] is Validation of the identified [=content=] (see [[#subsection-integrity-validation-object]]). The fragment is a selector only. A fragment that cannot be dereferenced is not an integrity failure. The result codes and the `reason` values are defined in [[#subsection-integrity-validation-responsecode]].
+
+
+
+## Finalisation of a CaseRecord ## {#section-fragment-case-finalisation}
+
+Before a Version of a CaseRecord is finalised, the producer MUST verify for every Link with a [=content fragment=] that the fragment can be dereferenced in the identified [=content=] (see [Case Finalisation](#section-caserecord-finalisation)). If the check fails, the producer MUST NOT finalise the Version and MUST return the Links that failed.
+

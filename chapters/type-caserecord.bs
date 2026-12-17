@@ -25,12 +25,13 @@ RWP assigns no semantics to the field names beyond the descriptions above. The r
 {
   "title": "Building permit Musterstrasse 12, parcel 451",
   "trigger":  [ "did:rec:&lt;namespace&gt;:&lt;recordId&gt;:&lt;versionHash&gt;" ],
-  "context":  [ "did:rec:&lt;namespace&gt;:&lt;recordId&gt;:&lt;versionHash&gt;" ],
+  "context":  [ "did:rec:&lt;namespace&gt;:&lt;recordId&gt;:&lt;versionHash&gt;::&lt;contentHash:&gt;#/address/street" ],
   "process":  [ "did:rec:&lt;namespace&gt;:&lt;recordId&gt;" ],
   "decision": [],
   "result":   []
 }
 </pre>
+
 
 
 ## Taxonomy ## {#section-caserecord-taxonomy}
@@ -41,9 +42,13 @@ rw:CaseRecord
   rdfs:subClassOf rw:RelationRecord .
 </pre>
 
+
+
 ## Links ## {#section-caserecord-links}
 
 Every entry of trigger, context, process, decision and result is a <dfn>Link</dfn>: the DID of a Record ([[#chapter-identity]]). A Link is a Hard Link or a Soft Link as defined in [[#section-identity-hash]]. A Link MAY identify any Record, including another CaseRecord. A Link from CaseRecord A to CaseRecord B refers only to B (or the identified Version of B). It MUST NOT be treated as a link from A to the Records linked by B. A Record is a direct member of CaseRecord A only if A links to it explicitly.
+
+A [=content fragment=] does not change which Record is linked. A Record is a direct member of CaseRecord A if A links to it explicitly, with or without a fragment.
 
 
 ## Finalisation ## {#section-caserecord-finalisation}

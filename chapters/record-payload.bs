@@ -125,7 +125,7 @@ RWP distinguishes three [=Payload=] content categories:
     <tr>
       <td>Structured</td>
       <td>Machine-readable, schema-validatable data</td>
-      <td>JSON, XML, YAML</td>
+      <td>JSON, XML, YAML, CSV</td>
     </tr>
     <tr>
       <td>Documentary</td>
@@ -152,6 +152,7 @@ RWP distinguishes three [=Payload=] content categories:
     <tr><td><code>application/pdf;profile=PDF-A-2b</code></td><td>PDF/A-2b</td><td>Documents with embedded files</td></tr>
     <tr><td><code>application/pdf;profile=PDF-A-3b</code></td><td>PDF/A-3b</td><td>Documents with arbitrary attachments</td></tr>
     <tr><td><code>text/xml</code></td><td>XML (well-formed)</td><td>Structured data</td></tr>
+    <tr><td><code>text/csv;charset=UTF-8</code></td><td>CSV ([[RFC4180]]), UTF-8</td><td>Tabular data</td></tr>
     <tr><td><code>application/json</code></td><td>JSON</td><td>Structured data (with schema reference)</td></tr>
     <tr><td><code>image/tiff</code></td><td>TIFF</td><td>Raster images</td></tr>
     <tr><td><code>image/jp2</code></td><td>JPEG 2000</td><td>Raster images (near-lossless)</td></tr>

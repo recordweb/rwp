@@ -11,7 +11,7 @@ Abstract:
 Repository: recordweb/rwp
 Markup Shorthands: markdown yes
 Version History: https://github.com/recordweb/rwp/commits/main/index.bs
-!Version: 0.1.0
+!Version: 0.1.1
 </pre>
 
 <div class="copyright">
@@ -110,6 +110,16 @@ Version History: https://github.com/recordweb/rwp/commits/main/index.bs
 </pre>
 
 
+<pre class="anchors">
+urlPrefix: https://recordweb.github.io/rwt/; spec: RWT
+    type: dfn
+        text: content; url: #content
+        text: content value; url: #content-value
+        text: content fragment; url: #content-fragment
+        text: fragment scheme; url: #fragment-scheme
+</pre>
+
+
 - **VC-DATA-INTEGRITY**: Verifiable Credential Data Integrity 1.0. W3C. URL: https://www.w3.org/TR/vc-data-integrity/
 - **VC-DI-EDDSA**: Data Integrity EdDSA Cryptosuites v1.0. W3C. URL: https://www.w3.org/TR/vc-di-eddsa/
 
@@ -151,6 +161,9 @@ path: chapters/record-payload.bs
 path: chapters/record-integrity.bs
 </pre>
 
+<pre class=include>
+path: chapters/record-fragment.bs
+</pre>
 
 <h2 class="no-num no-toc" id="part-3">Part II: Typed Records</h2>
 
@@ -213,5 +226,9 @@ path: chapters/annex-a.bs
 
 <pre class=include>
 path: chapters/annex-b.bs
+</pre>
+
+<pre class=include>
+path: chapters/annex-c.bs
 </pre>
 
