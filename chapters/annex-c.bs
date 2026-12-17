@@ -19,7 +19,7 @@ For every entry, the following rules apply.
 Error handling follows [Validation and errors](#section-fragment-validation). An invalid fragment results in 400 with the `reason` `fragment-syntax-invalid`. A fragment that does not resolve results in 404 with the `reason` `fragment-not-found`.
 
 <pre class='example code' title='DID with a Fragment of a csv content'>
-    did:rec:<ns>:<recordId>:<versionHash>:<contentHash>#cell=2,2
+    did:rec:&lt;ns&gt;:&lt;recordId&gt;:&lt;versionHash&gt;:&lt;contentHash&gt;#cell=2,2
 </pre>
 
 
@@ -126,5 +126,5 @@ A [=content fragment=] on one of these media types is not allowed (see [Fragment
 
 ## Extending the registry ## {#section-fragment-registry-extension}
 
-A new entry MUST state the scheme, the reference model, the permitted syntax, the normalisation and counting rules, and the limitations. A media type MUST be an archival-grade format (see [[#archival-formats]]) before it can receive an entry. A new entry is a backward-compatible extension of this specification.
+A new entry MUST state the scheme, the reference model, the permitted syntax, the normalisation and counting rules, and the limitations. A media type MUST be an archival-grade format (see [Archival formats](#section-payload-archival-formats)) before it can receive an entry. A new entry is a backward-compatible extension of this specification.
 

@@ -132,12 +132,13 @@ The following example records a non-resolvable [=content fragment=]:
 
 <pre class='example json' title='Non-resolvable content fragment'>
 {
-  "validationObject": "did:rec:<ns>:<recordId>:<versionHash>:<contentHash>#cell=9,1",
+  "validationObject": "did:rec:&lt;ns&gt;:&lt;recordId&gt;:&lt;versionHash&gt;:&lt;contentHash&gt;#cell=9,1",
   "validationType": "integrity",
   "validationTimestamp": "2026-12-17T12:00:00Z",
   "validationResponse": 404,
   "reason": "fragment-not-found"
 }
+</pre>
 
 
 ### Validation Response Codes ### {#subsection-integrity-validation-responsecode}
