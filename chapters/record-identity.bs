@@ -31,7 +31,6 @@ The `<contentHash>` component MUST NOT be part of the identity of a Record. It i
 
 The complete syntax is defined in [DID Syntax](#section-did-abnf).
 
-
 <table class="data">
   <thead>
     <tr><th>Component</th><th>Requirement Level</th><th>Encoding</th><th>Constraints</th></tr>
@@ -71,7 +70,7 @@ The complete syntax is defined in [DID Syntax](#section-did-abnf).
       <td>Further segments</td>
       <td>MUST NOT (global); MAY (local)</td>
       <td>---</td>
-      <td>Global: implementations MUST assume that no additional segments exist. Local: entirely implementation-defined, no constraint by this specification</td>
+      <td>Global: implementations MUST assume that no additional segments exist. Local: entirely implementation-defined, no constraint by this specification. A [=content fragment=] is not a segment. It is separated from the DID by # and is defined in [DID Syntax](#section-did-abnf) and in [Fragment Addressing](#chapter-fragment).</td>
     </tr>
   </tbody>
 </table>
@@ -104,18 +103,23 @@ local-id           = *( *idchar ":" ) 1*idchar
 
 global-namespace   = 8lhex "-" 4lhex "-" "4" 3lhex "-" variant 3lhex "-" 12lhex
 variant            = "8" / "9" / "a" / "b"
-record-id          = alnum / ( alnum 0*126record-char alnum )
+record-id           = alnum / ( alnum 0*126record-char alnum )
 record-char        = alnum / "." / "-" / "_"
 version-hash       = 64lhex
 content-hash       = 64lhex
 
 alnum              = %x61-7A / DIGIT
 lhex               = DIGIT / %x61-66
+
+content-fragment-url = "did:rec:" global-namespace ":" record-id ":" version-hash [ ":" content-hash ] "#" content-fragment
+content-fragment     = 1*( pchar / "/" / "?" )   ; pchar: RFC 3986
 ```
 
-A DID that matches `global-id` is a globally resolvable RWP DID ([[#section-identity-global]]). Any other DID that matches `local-id` is a locally scoped RWP DID ([[#section-identity-local]]), whose structure beyond the `<namespace>` is defined by the implementation ([[#section-identity-segments]]). The `record-id` has at most 128 characters. A `content-hash` MUST NOT occur without a `version-hash`.
+A DID that matches `global-id` is a globally resolvable RWP DID ([[#section-identity-global]]). Any other DID that matches `local-id` is a locally scoped RWP DID ([[#section-identity-local]]), whose structure beyond the `<namespace>` is defined by the implementation ([[#section-identity-segments]]). The `<recordId>` has at most 128 characters. A `<contentHhash>` MUST NOT occur without a `<versionHash>`.
 
 A DID URL that refers to a verification method or another part of a DID document follows [[DID-CORE]]. A fragment is not part of the DID.
+
+A fragment that follows a `<versionHash>` or a `<versionHash>:<contentHash>` is a [=content fragment=]. It is interpreted as defined in [Fragment Addressing](#chapter-fragment). A fragment on a DID without `<versionHash>` refers to the DID document and follows DID-CORE. A [=content fragment=] MUST NOT be used on a DID without `<versionHash>`.
 
 
 
@@ -158,7 +162,13 @@ The `<versionHash>` and the `<contentHash>`components are not part of the identi
 
 Where present, `<versionHash>` and `<contentHash>` MAY be used by a resolver as an optional aid when resolving the DID to a specific Record version. 
 
-A DID that contains a versionHash is a <dfn>Hard Link</dfn>. It refers to exactly one Version of the identified Record. The Version MUST be a Version in the payload of that Record. A DID that additionally contains a contentHash refers to exactly one Content of that Version. The Content MUST be a Representation of that Version. A DID without versionHash is a <dfn>Soft Link</dfn>. It refers to the Record independent of a specific Version.
+A DID that contains a `<versionHash>` is a <dfn>Hard Link</dfn>. It refers to exactly one Version of the identified Record. The Version MUST be a Version in the payload of that Record. A DID that additionally contains a `<contentHash>` refers to exactly one Content of that Version. The Content MUST be a Representation of that Version. A DID without `<versionHash>` is a <dfn>Soft Link</dfn>. It refers to the Record independent of a specific Version.
+
+A [=Hard Link=] MAY carry a [=content fragment=]. The fragment is not part of the identity of the Record and does not alter the Hard Link target. It selects a part of the [=content value=] of exactly one [=content=].
+
+If the DID contains a `<versionHash>` only, the fragment refers to the primary Representation of that Version. The Version MUST be finalized (see Linkability); otherwise an error MUST be returned. If the DID contains a `<versionHash>` and a `<contentHash>`, the fragment refers to the [=content=] identified by the `<contentHash>`.
+
+A single hash segment remains a `<versionHash>`. A Soft Link MUST NOT carry a [=content fragment=].
 
 
 

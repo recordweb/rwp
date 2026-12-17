@@ -10,13 +10,14 @@ The Root StatusAssertion Schema is a subclass of the Root AssertionRecord Schema
 
 <table class="data">
 <thead><tr><th>Field<th>Required<th>Description</thead>
-<tr><td><code>subject</code><td>MUST<td>DID of a Record, with or without <code>versionHash</code>, or the DID URL of a verification method of an RWP DID
+<tr><td><code>subject</code><td>MUST<td>DID of a Record, with or without <code>versionHash</code>, or the DID URL of a verification method of an RWP DID. A subject MUST NOT carry a [=content fragment=]
 <tr><td><code>predicate</code><td>MUST<td>Fixed: <code>rw:hasStatus</code>
 <tr><td><code>object</code><td>MUST<td>One of the status IRIs below
 <tr><td><code>assertedBy</code>, <code>assertedAt</code><td>MUST<td>As defined for AssertionRecords
 <tr><td><code>effectiveAt</code><td>MUST<td>Time from which the status holds
 <tr><td><code>reason</code><td>MAY<td>String
 </table>
+
 
 
 ## Taxonomy ## {#section-statusassertion-taxonomy}
@@ -26,6 +27,7 @@ The Root StatusAssertion Schema is a subclass of the Root AssertionRecord Schema
 rw:StatusAssertion
   rdfs:subClassOf rw:AssertionRecord .
 </pre>
+
 
 
 ## Predicate hasStatus ## {#section-statusassertion-predicate}
@@ -41,6 +43,7 @@ rw:StatusAssertion
 PROV-O offers no matching predicate: `prov:wasInvalidatedBy` relates an Entity to an Activity.
 
 
+
 ## Status Vocabulary ## {#section-statusassertion-vocabulary}
 
 - `revoked`: the subject MUST NOT be relied upon from `effectiveAt`. Final within its scope.
@@ -50,9 +53,13 @@ PROV-O offers no matching predicate: `prov:wasInvalidatedBy` relates an Entity t
 A SchemaRecord MAY declare further status IRIs.
 
 
+
 ## Scope of the Subject ## {#section-statusassertion-scope}
 
 A subject with `versionHash` applies to that Version only. A subject without `versionHash` applies to all Versions of the Record. A subject that is the DID URL of a verification method applies to that verification method.
+
+A subject MUST NOT carry a [=content fragment=].
+
 
 
 ## Single Version ## {#section-statusassertion-single-version}
@@ -60,11 +67,13 @@ A subject with `versionHash` applies to that Version only. A subject without `ve
 A finalised StatusAssertion has only its root Version and MUST NOT receive further Versions. A later statement is a new StatusAssertion. It is a new fact, not a correction of the earlier one. This keeps `revoked` final and avoids version selection.
 
 
+
 ## Discovery and Authority ## {#section-statusassertion-discovery}
 
 StatusAssertions are found via the `RWPRecordReferrers` service, filtered by Record type. Completeness applies to the namespace of the target only.
 
 RWP does not define who may issue StatusAssertions. The verifier evaluates `assertedBy` under its own trust policy.
+
 
 
 ## Status Determination ## {#section-statusassertion-determination}
